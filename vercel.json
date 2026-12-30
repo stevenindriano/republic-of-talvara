@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/Talvara-Superapp-2026.html" }
+  ]
+}

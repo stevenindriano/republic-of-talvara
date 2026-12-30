@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talvaran Air Force 2026</title>
+<link rel="icon" type="image/png" href="talvara-coat-of-arms.png">
+<meta name="description" content="Interactive infographic of the modern Talvaran Air Force circa 2026: all 162 aircraft drawn from above to one scale on an apron. Tap an airframe for its card, show one role at a time, rank types by number, speed, range or age, and compare two side by side.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#eef2f6;--ink:#102033;--red:#c2621a;--paper:#fff;--soft:#f6f7f9;--onred:#fff;--border:#d8dee6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4.5vw,38px)}h2{font-size:clamp(24px,3.5vw,32px)}p{margin:0;max-width:66ch}
+.band{padding:clamp(24px,3.5vw,42px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,select{font:600 14px inherit;color:inherit;min-height:40px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;padding:6px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}svg{display:block}
+.govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(5vw,16px)}
+.govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.govbar a{color:#f5d27a;text-decoration:none;font-weight:600}
+.adm{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:4px;flex:none}
+.adm img{width:58px;height:68px;object-fit:cover;object-position:top;border:1.5px solid #c5a467;flex:none}
+.adm .r{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#f5d27a;font-weight:700}
+.adm b{display:block;font-family:Georgia,serif;font-size:15.5px;color:#fff;margin:2px 0}
+.adm span{font-size:11.5px;color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div class="govbar"><div class="in">
+  <span><b>FUERZA AÉREA DE LA REPÚBLICA DE TALVARA</b> · Official 2026 Air Force Register</span>
+  <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal (talvara.gov.tv)</a>
+</div></div>
+
+<style>
+#apron{background:var(--sky);padding-top:0;padding-bottom:0}
+.hero-navy{background:#102033;color:#fff;margin:0 calc(-1*max(5vw,16px)) 20px;padding:24px max(5vw,16px);border-bottom:3px solid #c2621a}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.top .brand{display:flex;gap:14px;align-items:center}.top img.coa{width:56px;height:auto;flex:none}
+.top p{margin-top:4px;color:#cbd5e1;font-size:14px}
+#roles{gap:6px}#roles button{padding:6px 11px;font-size:14px}
+#fleet{--m:1.55px;display:block;columns:1;column-gap:40px;margin:20px 0 28px}
+@media(min-width:600px){#fleet{--m:1.95px}}@media(min-width:900px){#fleet{--m:2.15px;columns:2}}
+#fleet.one{columns:1}
+.grp{break-inside:avoid;margin-bottom:28px;min-width:0}.grp.off{display:none}.one .grp{zoom:1.5}.one h3{font-size:14px}@media(max-width:600px){#roles{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*max(5vw,16px));padding:3px 0}#roles button{flex:none}}
+.grp h3{font-size:19px;margin-bottom:6px}
+.ac+.ac{margin-top:6px}.ac{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ac svg{fill:var(--ink);stroke:var(--ink);cursor:pointer;overflow:visible}
+.ac svg.on{fill:var(--red);stroke:var(--red)}
+#pick{position:sticky;bottom:0;background:var(--ink);color:var(--paper);margin:0 calc(-1*max(5vw,16px));padding:10px max(5vw,16px)}
+#pick .in{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#pick b{font-size:18px;display:block;line-height:1.2}#pick span{font-size:14px}
+#pick button{background:var(--red);color:var(--onred);border:0;flex:none}
+</style>
+<section class="band" id="apron"><div class="hero-navy"><div class="in"><div class="top">
+  <div class="brand">
+    <img class="coa" src="talvara-coat-of-arms.png" alt="Coat of Arms of the Republic of Talvara">
+    <div><h1>Talvaran Air Force, 2026</h1><p>All 162 aircraft, drawn from above to one scale, largest first in each role. Tap any airframe.</p></div>
+  </div>
+  <div class="adm">
+    <img src="air-general.jpg" alt="Gen. Mateo Castellanos">
+    <div>
+      <div class="r">Commanding Air General</div>
+      <b>Gen. Mateo Castellanos</b>
+      <span>Commander, Air Force</span>
+    </div>
+  </div>
+</div></div></div><div class="in">
+<div class="row" id="roles" role="group" aria-label="Highlight a role"></div>
+<div id="fleet"></div></div>
+<div id="pick" aria-live="polite"><div class="in"><div><b id="pn"></b><span id="pr"></span></div><button id="go">View card</button></div></div>
+</section>
+
+<style>
+#card .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#plate{background:var(--soft);border-radius:4px;padding:12px}#big{width:100%;height:clamp(300px,52vw,520px);fill:var(--ink);stroke:var(--ink)}
+#big text{stroke:none;fill:var(--ink);font-weight:700}#big .dim{stroke:var(--red);fill:none}
+#sw{display:flex;gap:12px;align-items:center;font-weight:600;padding:0 6px}#sw[hidden]{display:none}#sweep{flex:1;height:44px;accent-color:var(--red)}
+#card .qty{display:flex;align-items:baseline;gap:10px;margin:10px 0}#card .n{font-size:72px;color:var(--red)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:20px 0}dt{font-size:14px}dd{margin:0;font-weight:700;font-size:20px;line-height:1.2}
+@media(max-width:680px){#card .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="card"><div class="in">
+<div id="plate"><svg id="big" role="img"></svg><div id="sw"><label for="sweep">Wing sweep</label><input type="range" id="sweep" min="0" max="100" value="0"></div></div>
+<div><p id="crole"></p><h2 id="cname"></h2><div class="qty"><span class="n" id="cn"></span><span id="cshare"></span></div>
+<p id="cuse" style="font-weight:700"></p><p id="cnote" style="margin-top:8px"></p><dl id="cstats"></dl>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="tocmp">Compare this</button></div></div>
+</div></section>
+
+<style>
+#rank{background:var(--soft)}#rank .row{margin:16px 0}
+#bars{columns:2;column-gap:40px}
+#bars button{display:grid;grid-template-columns:8.6em minmax(0,1fr) 5.6em;gap:10px;align-items:center;width:100%;border:0;padding:4px 0;text-align:left;break-inside:avoid;border-radius:0;font-size:15px}
+#bars i,.hb i{display:block;height:18px;background:var(--ink);transition:width .3s}
+#bars .on{color:var(--red)}#bars .on i{background:var(--red)}#bars em{font-style:normal;font-weight:700;text-align:right}
+@media(max-width:760px){#bars{columns:1}}
+</style>
+<section class="band" id="rank"><div class="in"><h2>Rank the fleet</h2>
+<div class="row" id="mets" role="group" aria-label="Rank by"></div><div id="bars"></div></div></section>
+
+<style>
+#cmp{background:var(--sky)}#picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}#picks select{width:100%;background:var(--paper)}#picks label{font-weight:700}
+#duo{width:100%;height:clamp(240px,42vw,430px);overflow:visible}
+#cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px;margin-top:22px}
+#cb h3{font-size:20px;margin-bottom:6px}.hb{display:grid;grid-template-columns:minmax(0,1fr) 5.8em;gap:10px;align-items:center;font-weight:700}.hb em{font-style:normal;text-align:right}.hb.b i{background:var(--red)}
+</style>
+<section class="band" id="cmp"><div class="in"><h2>Compare two, same scale</h2>
+<div id="picks"><label>Dark<select id="sa"></select></label><label style="color:var(--red)">Red<select id="sb" style="color:var(--ink)"></select></label></div>
+<svg id="duo" role="img" aria-label="The two chosen aircraft drawn to the same scale"></svg><div id="cb"></div></div></section>
+
+<style>
+#mix .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px;margin:22px 0}
+#mix h3{font-size:22px;margin-bottom:10px}.mx{margin-bottom:12px}.mx div{display:flex;justify-content:space-between;font-weight:600}.mx i{display:block;height:20px;background:var(--ink);margin-top:3px}.mx.hot i{background:var(--red)}
+#mix small{font-size:14px;display:block;max-width:75ch}
+</style>
+<section class="band" id="mix"><div class="in"><h2 id="mixhead">Multi-source procurement balances a non-aligned fleet</h2>
+<div class="two"><div><h3>Largest families</h3><div id="fam"></div></div><div><h3>Where the designs come from</h3><div id="org"></div></div></div>
+<small>Talvara is fictional; following independence in November 1990 and a non-aligned posture, its 2026 fleet spans Western European, US, Russian, and regional suppliers. Speeds, ranges, sizes and dates are rounded approximations for the real aircraft. Range varies greatly with payload and external fuel tanks. Outlines are simplified, and the roundel is an invented placeholder.</small></div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script>{
+const $=i=>document.getElementById(i);
+const R=['Multirole Fighters','Light Attack & CAS','Maritime & ISR','Transport & Tanker','Training','Helicopters'];
+// Shapes: metres from the nose, right half only. w = wing outline, t = tailplane, c = canards, e = engines [x,y,length,halfwidth,prop radius]
+const raf={fw:.72,nose:'point',box:[6.8,7.4,1.25],c:[[.7,5.2],[2.1,6.4],[2.1,7.1],[.7,7.0]],w:[[1.1,7.2],[5.45,12.2],[5.45,13.5],[1.1,13.9]],tip:5.45,tipy:12.8};
+const gripen={fw:.68,nose:'point',box:[6.5,7.2,1.15],c:[[.65,5.0],[1.85,6.2],[1.85,6.9],[.65,6.8]],w:[[1.0,7.0],[4.3,11.6],[4.3,12.8],[1.0,13.4]],tip:4.3,tipy:12.2};
+const f16={fw:.72,nose:'point',box:[4.8,7.8,1.15],c:[[.6,4.6],[1.35,6.6],[1.35,7.4],[.6,7.4]],w:[[1.1,7.2],[4.98,10.4],[4.98,11.4],[1.1,11.5]],t:[[.7,12.4],[2.7,14.1],[2.7,14.9],[.7,14.6]],tip:4.98,tipy:10.9};
+const m29={fw:.82,nose:'point',box:[6.8,9.8,1.7],c:[[.7,4.8],[1.75,7.4],[1.75,8.4],[.7,8.4]],w:[[1.5,8.2],[5.98,12.3],[5.98,13.5],[1.5,13.7]],t:[[1.1,14.3],[3.9,16.2],[3.9,17.2],[1.1,16.8]]};
+const su25={fw:.75,nose:'round',box:[4.6,8.6,1.45],w:[[1.2,5.9],[7.18,8],[7.18,9.2],[1.2,9.5]],t:[[.9,12.2],[2.4,13],[2.4,14],[.9,14.2]],tip:7.18,tipy:8.6};
+const c130={fw:2.05,nose:'round',w:[[1.6,11.5],[20.2,13.2],[20.2,15.3],[1.6,16.6]],t:[[.5,25.5],[7.8,26.8],[7.8,28.8],[.5,29.3]],e:[[5.2,9.2,5.6,.58,2.05],[10.4,9.8,5.2,.58,2.05]]};
+const c295={fw:1.35,nose:'round',w:[[1.1,8.8],[12.9,10.1],[12.9,11.4],[1.1,12.0]],t:[[.3,20.8],[5.2,21.7],[5.2,23.0],[.3,23.5]],e:[[4.1,6.8,5.2,.52,1.95]]};
+const mi8={heli:1,fw:1.25,cab:11,hub:6.4,rr:10.65,bl:5,st:[1.4,14.6,.8]};
+
+const D=[
+['JAS 39E Gripen',18,0,'Single-seat multirole fighter','Sweden','Gripen',2130,3200,2017,'1',15.2,8.6,gripen,'Modern export-ready swing-role fighter with AESA radar, Meteor BVR missiles, and short-field capability for dispersed jungle and coastal airstrips.'],
+['JAS 39F Gripen',6,0,'Two-seat multirole & EW fighter','Sweden','Gripen',2130,3200,2019,'2',15.9,8.6,gripen,'Two-seat Gripen supporting electronic warfare, complex strike missions, and operational pilot conversion.'],
+['F-16C Block 70',8,0,'Backbone multirole air-defense fighter','USA','F-16',2120,3200,1974,'1',15.0,9.96,f16,'Upgraded F-16V Viper configuration with APG-83 AESA radar and AIM-120D missiles guarding Talvara’s Caribbean and Pacific airspace.'],
+['F-16D Block 70',4,0,'Two-seat multirole fighter and trainer','USA','F-16',2120,3200,1974,'2',15.0,9.96,f16,'Two-seat F-16V variant supporting operational conversion and suppression of enemy air defenses.'],
+['F-16C Block 40',10,0,'Legacy night/all-weather strike fighter','USA','F-16',2120,3200,1974,'1',15.0,9.96,f16,'Earlier Block 40 F-16s retained for night/all-weather precision strike and coastal air defense alongside the Block 70 fleet.'],
+['F-16BM',4,0,'Two-seat MLU multirole fighter & trainer','USA','F-16',2120,3200,1974,'2',15.0,9.96,f16,'Two-seat F-16BM Mid-Life Update airframes supporting operational conversion, precision strike, and pilot training.'],
+['Saab GlobalEye',2,2,'Airborne early warning and control','Sweden','GlobalEye',900,11000,2018,'5-7',30.3,28.7,{fw:1.35,nose:'round',w:[[1.2,12.5],[14.35,18.2],[14.35,19.7],[1.2,17.2]],t:[[.3,26.8],[4.8,29.1],[4.8,30.2],[.3,29.5]],e:[[1.9,21.5,4.2,.55]],beam:11.2},'Long-endurance Bombardier Global 6000 platform carrying the dorsal Erieye ER radar, monitoring air and sea traffic across both coasts.'],
+['C295 MPA Persuader',4,2,'Maritime patrol and ASW aircraft','Spain','C295',480,4600,1997,'6-8',24.5,25.81,c295,'Specialized maritime patrol configuration equipped with search radar, torpedoes, and acoustic buoys for Caribbean and Pacific ASW.'],
+['Hermes 900',10,2,'Medium-altitude long-endurance UAV','Israel','Hermes 900',220,2500,2009,'0',8.3,15.0,{fw:.45,nose:'round',w:[[.4,3.4],[7.5,4.2],[7.5,4.9],[.4,4.7]],t:[[.2,7.2],[2.1,7.7],[2.1,8.2],[.2,8.1]],p:.9},'Persistent unmanned reconnaissance platform monitoring remote jungle borders, maritime approaches, and Pacific islands.'],
+['A330 MRTT',2,3,'Strategic aerial refueling and VIP transport','Europe','A330',880,14800,2007,'3',58.8,60.3,{fw:2.82,nose:'round',w:[[2.5,20.5],[30.15,34.5],[30.15,37.2],[10.5,33.0],[2.5,33.0]],t:[[.4,50.5],[9.7,55.8],[9.7,58.2],[.4,56.8]],e:[[9.8,22.5,5.6,1.25],[18.5,27.5,4.8,1.05]]},'Largest aircraft in the Talvaran fleet, extending fighter and patrol reach out to the distant Pacific island chain.'],
+['KC-390 Millennium',2,3,'Tactical aerial tanker and airlifter','Brazil','KC-390',870,5000,2015,'3',35.2,35.1,{fw:2.1,nose:'round',w:[[1.8,12.5],[17.5,16.5],[17.5,18.8],[1.8,18.2]],t:[[.4,29.5],[6.8,31.8],[6.8,33.8],[.4,33.2]],e:[[6.2,13.5,4.8,.9]]},'Modern Brazilian twin-jet tactical transport and hose-and-drogue tanker capable of operating from unpaved Andean and jungle strips.'],
+['C-130H Hercules',6,3,'Medium tactical transport','USA','C-130',590,3800,1974,'4-5',29.8,40.4,{fw:2.05,nose:'round',w:[[1.6,10.0],[20.2,11.7],[20.2,13.8],[1.6,15.1]],t:[[.5,21.5],[7.8,22.8],[7.8,24.8],[.5,25.3]],e:[[5.2,7.7,5.6,.58,2.05],[10.4,8.3,5.2,.58,2.05]]},'Proven tactical airlifters supporting troop movement, airdrop, and hurricane/disaster relief.'],
+['C295W',8,3,'Light tactical utility transport','Spain','C295',480,4300,1997,'2',24.5,25.81,c295,'Twin-turboprop workhorse for short-field cargo, paratroop, and medical evacuation across mountainous terrain.'],
+['DHC-6 Twin Otter',8,3,'STOL utility & island-hopper transport','Canada','Twin Otter',310,1400,1965,'2',15.8,19.8,{fw:.95,nose:'round',w:[[.8,5.8],[9.9,6.4],[9.9,7.6],[.8,7.8]],t:[[.3,13.4],[3.6,14.0],[3.6,14.9],[.3,15.2]],e:[[3.4,4.8,3.2,.38,1.3]]},'Rugged STOL twin-turboprop serving remote jungle airstrips and Pacific island outposts.'],
+['M-346FA Master',12,1,'Light attack & close air support (CAS)','Italy','M-346',1060,1925,2004,'2',11.5,9.72,{fw:.62,nose:'point',box:[4.4,3.8,.95],w:[[.5,4.8],[4.86,5.8],[4.86,6.8],[.5,7.4]],t:[[.3,9.6],[2.3,10.2],[2.3,11.0],[.3,11.2]]},'Twin-engine transonic light-attack fighter equipped with radar, 7 weapon hardpoints, and precision-guided munitions for close air support, border patrol, and air policing across jungle and coastal sectors.'],
+['T-6C Texan II',12,4,'Primary and basic turboprop trainer','USA','T-6',585,1660,1998,'2',10.2,10.19,{fw:.55,nose:'point',w:[[.5,4.0],[5.1,4.6],[5.1,5.5],[.5,6.0]],t:[[.2,8.6],[1.8,9.0],[1.8,9.7],[.2,10.0]],p:1.2},'Glass-cockpit turboprop trainer forming the backbone of basic flight instruction.'],
+['AH-64E Apache',10,5,'Heavy attack helicopter','USA','AH-64',293,476,1975,'2',17.7,14.6,{heli:1,fw:.75,cab:8.8,hub:6.2,rr:7.3,bl:4,wing:[[.7,5.8],[2.6,6.3],[2.6,7.3],[.7,7.5]],st:[1.5,14.8,.75]},'All-weather tandem-seat attack helicopter equipped with Longbow fire-control radar, Hellfire missiles, and a 30 mm chain gun for Andean and border defense.'],
+['H225M Caracal',12,5,'Combat search and rescue & SOF transport','France','H225M',324,857,2000,'2-3',19.5,16.2,{heli:1,fw:1.15,cab:10.8,hub:6.6,rr:8.1,bl:5,st:[1.5,16.8,.8]},'Long-range tactical helicopter fitted with air-to-air refueling probes and defensive aids for combat rescue.'],
+['UH-60M Black Hawk',24,5,'Tactical utility & air-assault helicopter','USA','H-60',295,590,1974,'2-4',19.8,16.36,{heli:1,fw:1.05,cab:10.5,hub:6.5,rr:8.18,bl:4,wing:[[.8,6.2],[2.1,6.5],[2.1,7.3],[.8,7.5]],st:[1.7,17.4,.75]},'Workhorse air-assault and counter-narcotics utility helicopter operating across jungle and coastal regions.']
+].sort((a,b)=>a[2]-b[2]||b[10]-a[10]||b[11]-a[11]||b[1]-a[1]).map((a,i)=>({i,n:a[0],q:a[1],r:a[2],use:a[3],o:a[4],f:a[5],v:a[6],km:a[7],y:a[8],crew:a[9],L:a[10],S:a[11],g:a[12],note:a[13]}));
+
+const T=D.reduce((s,d)=>s+d.q,0),fmt=n=>n.toLocaleString('en-US');
+const label=d=>d.n;
+const poly=p=>`<path d="M${p.map(a=>a.join(' ')).join('L')}Z"/>`;
+
+function shape(d,k){const g=d.g,L=d.L,w=g.fw;let h='';
+ if(g.heli){const c=g.cab,b=w*.24,R0=g.rr;
+  h=`<path d="M0 0C${w*1.1} .1 ${w} ${c*.2} ${w} ${c*.35}V${c*.75}Q${w} ${c} ${b} ${c+1.5}L${b*.8} ${L}H-.12Z"/>`+poly([[0,g.st[1]],[g.st[0],g.st[1]+.1],[g.st[0],g.st[1]+g.st[2]],[0,g.st[1]+g.st[2]+.2]])+(g.wing?poly(g.wing):'');
+  let bl='';for(let i=0;i<g.bl;i++)bl+=`<path d="M0 ${g.hub}v${-R0}" transform="rotate(${360/g.bl*i+12} 0 ${g.hub})" fill="none" stroke-width="${R0*.045}"/>`;
+  return `<g stroke="none">${h}<g transform="scale(-1 1)">${h}</g><circle cx="0" cy="${g.hub}" r="${R0}" opacity=".16"/><circle cx="0" cy="${g.hub}" r="${R0*.07}"/></g>${bl}<path d="M${b*2.2} ${L-R0*.18}v${R0*.36}" stroke-width="${R0*.04}"/>`;}
+ const n=g.nose==='point'?`M0 0Q${w*.7} ${L*.1} ${w} ${L*.24}`:g.nose==='blunt'?`M0 -.5L.12 .3H${w*.7}Q${w} ${L*.1} ${w} ${L*.25}`:`M0 0C${w*.9} .05 ${w} ${w*1.2} ${w} ${w*2.6}`;
+ h=`<path d="${n}V${L*.7}L${w*(g.nose==='round'?.3:.8)} ${L}H-.12Z"/>`+poly(g.w)+(g.t?poly(g.t):'')+(g.c?poly(g.c):'');
+ if(g.box)h+=poly([[0,g.box[0]],[g.box[2],g.box[0]+.3],[g.box[2],g.box[0]+g.box[1]],[0,g.box[0]+g.box[1]+.4]]);
+ if(g.sw)h+=`<g transform="translate(${g.sw.p}) rotate(${g.sw.a*k})">${poly(g.sw.q)}</g>`;
+ (g.e||[]).forEach(e=>{h+=`<rect x="${e[0]-e[3]}" y="${e[1]}" width="${2*e[3]}" height="${e[2]}" rx="${e[3]*.8}"/>`;if(e[4])h+=`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[4]}" ry=".14"/>`});
+ if(g.p)h+=`<ellipse cx="0" cy="0" rx="${g.p}" ry=".13"/>`;
+ if(g.tip)h+=`<ellipse cx="${g.tip}" cy="${g.tipy||6}" rx=".2" ry="1.15"/>`;
+ const extra=g.beam?`<rect x="-.45" y="13.5" width=".9" height="${g.beam}" rx=".25" opacity=".75"/>`:'';
+ return `<g stroke="none">${h}<g transform="scale(-1 1)">${h}</g>${extra}</g>`;}
+
+const ext=(d,k)=>{const g=d.g;return g.heli?[Math.min(0,g.hub-g.rr),Math.max(d.L+g.rr*.18,g.hub+g.rr),2*g.rr]:[-.5,d.L,g.sw?d.S+(g.sw.s-d.S)*k:d.S]};
+
+const RO=R.map((_,j)=>j),F16=D.findIndex(d=>d.n==='F-16C Block 70'),MRTT=D.findIndex(d=>d.n==='A330 MRTT');
+let S={sel:0,role:-1,met:0,a:F16,b:MRTT,k:0,v:2026};
+$('defs').innerHTML=D.map(d=>`<g id="t${d.i}">${shape(d,1)}</g>`).join('');
+$('fleet').innerHTML=RO.map(j=>{const r=R[j],g=D.filter(d=>d.r===j);return `<div class="grp" data-r="${j}"><h3>${r}, ${g.reduce((s,d)=>s+d.q,0)}</h3>${[...new Set(g.map(d=>d.f))].map(f=>`<div class="ac">${g.filter(d=>d.f===f).map(d=>{const[y0,y1,w]=ext(d,1),W=w+1.6,H=y1-y0+1.6;return `<svg data-i="${d.i}" style="width:calc(${W.toFixed(1)}*var(--m));height:calc(${H.toFixed(1)}*var(--m))" viewBox="${-W/2} ${y0-.8} ${W} ${H}"><title>${label(d)}</title><rect x="${-W/2}" y="${y0-.8}" width="${W}" height="${H}" fill="transparent" stroke="none"/><use href="#t${d.i}"/></svg>`.repeat(d.q)}).join('')}</div>`).join('')}</div>`}).join('');
+$('roles').innerHTML=[-1,...RO].map(j=>`<button data-r="${j}">${j<0?'All roles':R[j]}</button>`).join('');
+const M=[['Number',d=>d.q,''],['Top speed',d=>d.v,' km/h'],['Range',d=>d.km,' km'],['Design age in 2026',d=>2026-d.y,' yrs'],['Length',d=>d.L,' m']];
+$('mets').innerHTML=M.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('');
+$('sa').innerHTML=$('sb').innerHTML=D.map(d=>`<option value="${d.i}">${label(d)}</option>`).join('');
+
+function big(){const d=D[S.sel],[y0,y1,w]=ext(d,S.k),fs=Math.max(y1-y0,d.S)/21,H=y1-y0+fs*4,W=Math.max(d.S,w)+fs*10.5,y=y1+fs*1.1,x=d.S/2+fs*1.1,sw=fs*.09;
+ $('big').setAttribute('viewBox',`${-W/2} ${y0-fs*.8} ${W} ${H}`);
+ $('big').setAttribute('aria-label',d.n+' seen from above');
+ $('big').innerHTML=shape(d,S.k)+`<g class="dim" stroke-width="${sw}"><path d="M${-w/2} ${y}H${w/2}M${-w/2} ${y-fs*.4}v${fs*.8}M${w/2} ${y-fs*.4}v${fs*.8}M${x} 0V${d.L}M${x-fs*.4} 0h${fs*.8}M${x-fs*.4} ${d.L}h${fs*.8}"/></g><text x="0" y="${y+fs*1.35}" font-size="${fs}" text-anchor="middle">${w.toFixed(1)} m ${d.g.heli?'rotor':'span'}</text><text x="${x+fs*.4}" y="${d.L/2}" font-size="${fs}">${d.L} m</text>`;}
+function card(){const d=D[S.sel];
+ document.querySelectorAll('.ac svg').forEach(s=>s.classList.toggle('on',+s.dataset.i===d.i));
+ $('pn').textContent=`${d.n}, ${d.q} aircraft`;$('pr').textContent=d.use;
+ $('crole').textContent=R[d.r];$('cname').textContent=d.n;$('cn').textContent=d.q;$('cshare').textContent=`in service, ${(d.q/T*100).toFixed(1)}% of the fleet`;
+ $('cuse').textContent=d.use;$('cnote').textContent=d.note;
+ $('cstats').innerHTML=[['Top speed',`about ${fmt(d.v)} km/h`],['Range',`about ${fmt(d.km)} km`],['Crew',d.crew],['Design first flew',d.y],['Design origin',d.o],[d.g.heli?'Rotor diameter':'Wingspan',d.g.sw?`${d.S} m spread, ${d.g.sw.s} m swept`:d.S+' m']].map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
+ $('sw').hidden=!d.g.sw;$('sweep').value=S.k*100;big();rank();}
+function rank(){const m=M[S.met],mx=Math.max(...D.map(m[1]));
+ $('mets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.met));
+ $('bars').innerHTML=[...D].sort((a,b)=>m[1](b)-m[1](a)).map(d=>`<button data-i="${d.i}" class="${d.i===S.sel?'on':''}"><span>${label(d)}</span><i style="width:${m[1](d)/mx*100}%"></i><em>${fmt(m[1](d))}${m[2]}</em></button>`).join('');}
+function role(){$('fleet').classList.toggle('one',S.role>=0);$('roles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.role));
+ document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('off',S.role>=0&&+g.dataset.r!==S.role));}
+function cmp(){const a=D[S.a],b=D[S.b],A=ext(a,0),B=ext(b,0),g=2.5,W=A[2]+B[2]+g*3,H=Math.max(A[1]-A[0],B[1]-B[0])+2;
+ $('sa').value=S.a;$('sb').value=S.b;$('duo').setAttribute('viewBox',`0 0 ${W} ${H}`);
+ $('duo').innerHTML=[[a,A,g+A[2]/2,'--ink'],[b,B,g*2+A[2]+B[2]/2,'--red']].map(([d,e,x,c])=>`<g transform="translate(${x} ${H-1-e[1]})" style="fill:var(${c});stroke:var(${c})">${shape(d,0)}</g>`).join('');
+ $('cb').innerHTML=M.map(m=>{const p=m[1](a),q=m[1](b),x=Math.max(p,q);return `<div><h3>${m[0]}</h3><div class="hb"><i style="width:${p/x*100}%"></i><em>${fmt(p)}${m[2]}</em></div><div class="hb b"><i style="width:${q/x*100}%"></i><em>${fmt(q)}${m[2]}</em></div></div>`}).join('');}
+const see=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const pick=i=>{S.sel=(i+D.length)%D.length;S.k=0;card()};
+$('fleet').onclick=e=>{const s=e.target.closest('svg');if(s){const d=D[+s.dataset.i];if(S.role>=0&&S.role!==d.r){S.role=-1;role()}pick(d.i)}};
+$('roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.role=+b.dataset.r;role();if(S.role>=0)pick(D.find(d=>d.r===S.role).i)};
+$('go').onclick=()=>see('card');$('prev').onclick=()=>pick(S.sel-1);$('next').onclick=()=>pick(S.sel+1);
+$('tocmp').onclick=()=>{S.a=S.sel;if(S.b===S.a)S.b=S.a===MRTT?F16:MRTT;cmp();see('cmp')};
+$('sweep').oninput=e=>{S.k=e.target.value/100;big()};
+$('mets').onclick=e=>{const b=e.target.closest('button');if(b){S.met=+b.dataset.m;rank()}};
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);see('card')}};
+$('sa').onchange=e=>{S.a=+e.target.value;cmp()};$('sb').onchange=e=>{S.b=+e.target.value;cmp()};
+const tally=(k,n)=>Object.entries(D.reduce((o,d)=>(o[d[k]]=(o[d[k]]||0)+d.q,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const rows=(l,hot,mx)=>l.map(([n,q],i)=>`<div class="mx ${i<hot?'hot':''}"><div><span>${n}</span><span>${q}</span></div><i style="width:${q/mx*100}%"></i></div>`).join('');
+const fams=tally('f',8),orgs=tally('o',8);
+$('fam').innerHTML=rows(fams,2,fams[0][1]);$('org').innerHTML=rows(orgs,0,orgs[0][1]);
+const start=s=>{if(s?.v===2026)Object.assign(S,s);role();card();cmp()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

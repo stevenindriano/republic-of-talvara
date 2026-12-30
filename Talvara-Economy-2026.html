@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic of Talvara: Country Economy Profile 2026</title>
+<link rel="icon" type="image/png" href="talvara-coat-of-arms.png">
+<meta name="description" content="Comprehensive economic profile of the Republic of Talvara circa 2026: GDP, major exports and imports donut charts, Talvaran Peso (TVP) YoY exchange rate, macro indicators, and synced Armed Forces snapshot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#102033;--slate:#3c4d5e;--muted:#64748b;--accent:#c2621a;--link:#1d4e89;--blue:#1d4e89;--gold:#c4941a;--bg:#f6f7f9;--paper:#fff;--border:#d8dee6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Georgia","Times New Roman",serif;font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,3.8vw,36px);color:#fff}h2{font-size:clamp(21px,2.8vw,26px);color:var(--navy);margin-bottom:4px}h3{font-size:17px;color:var(--navy)}p{margin:0;max-width:68ch}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(4vw,16px)}
+.govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.govbar a{color:#e2e8f0;text-decoration:none;font-weight:600}.govbar a:hover{color:#fff;text-decoration:underline}
+.band{padding:clamp(24px,3.4vw,36px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+#hdr{background:var(--navy);color:#fff;border-bottom:3px solid var(--accent)}
+#hdr p{color:#b8c4d0;font-size:14px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center}
+.brand img.coa{width:58px;height:auto;flex:none}
+.flag{width:96px;height:auto;border:1px solid rgba(255,255,255,.3);flex:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);margin-top:22px}
+.kpi{background:rgba(16,32,51,.92);padding:14px 16px}
+.kpi b{display:block;font-family:"Georgia",serif;font-weight:700;font-size:22px;color:#fff;line-height:1.15}
+.kpi span{font-size:11.5px;font-weight:600;color:#b8c4d0;display:block;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.card{background:var(--paper);border:1px solid var(--border);padding:22px 24px}
+.donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.donut-wrap svg{width:170px;height:170px;flex:none}
+.legend{flex:1;min-width:180px;font-size:13.5px}
+.leg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5}
+.leg-row:last-child{border-bottom:0}
+.leg-l{display:flex;align-items:center;gap:8px;color:var(--slate);font-weight:500}
+.dot{width:10px;height:10px;flex:none}
+.leg-v{font-weight:700;color:var(--navy);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e6ebf0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:#f8f9fb}
+td b{color:var(--navy)}
+.pos{color:#0f766e;font-weight:700}.neg{color:#b91c1c;font-weight:700}
+.bar{margin:12px 0}.bar div{display:flex;justify-content:space-between;font-weight:600;font-size:13.5px;color:var(--slate);margin-bottom:4px}
+.bar div span:last-child{color:var(--navy);font-weight:700}
+.bar i{display:block;height:9px;background:var(--navy)}
+.bar.blue i{background:var(--blue)}.bar.gold i{background:var(--accent)}
+.mil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:16px}
+.mil .card{border-top:3px solid var(--navy)}
+.mil .card b{font-family:"Georgia",serif;font-size:24px;color:var(--link);display:block;line-height:1.15;margin-bottom:4px}
+.mil .card p{font-size:13.5px;color:var(--slate);margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{font-weight:600;font-size:13px;text-decoration:none;color:var(--navy);border:1px solid var(--border);padding:8px 14px;background:var(--paper)}
+.links a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style></head><body>
+
+<div class="govbar"><div class="in">
+  <span><b>OFFICIAL PORTAL</b> · Ministry of Economics · talvara.gov.tv</span>
+  <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal</a>
+</div></div>
+
+<section class="band" id="hdr"><div class="in">
+  <div class="top">
+    <div class="brand">
+      <img class="coa" src="talvara-coat-of-arms.png" alt="Coat of Arms of the Republic of Talvara">
+      <div>
+        <h1>Republic of Talvara: Economy Profile, 2026</h1>
+        <p>Two-ocean Northern South American economy (Caribbean &amp; Pacific) · Sovereign Credit Rating: <b>BBB+ (Stable)</b></p>
+      </div>
+    </div>
+    <img class="flag" src="talvara-flag.png" alt="Flag of the Republic of Talvara">
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>$540B</b><span>Nominal GDP (2026 est.)</span></div>
+    <div class="kpi"><b>$13,170</b><span>GDP per Capita</span></div>
+    <div class="kpi"><b>+3.4%</b><span>Real GDP Growth (YoY)</span></div>
+    <div class="kpi"><b>+$9.0B</b><span>Trade Balance Surplus</span></div>
+    <div class="kpi"><b>12.56 TVP</b><span>per 1 USD (1 TVP = $0.0796)</span></div>
+    <div class="kpi"><b>$11.8B</b><span>Defense Budget (2.2% GDP)</span></div>
+    <div class="kpi"><b>$249.5B</b><span>National Debt (46.2% GDP)</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Trade Breakdown: Exports vs. Imports</h2>
+  <p class="sub">Annual merchandise &amp; maritime services trade: <b>$118B exports</b> vs. <b>$109B imports</b> (2026 est.)</p>
+  <div class="two">
+    <div class="card">
+      <h3>Major Exports: $118B</h3>
+      <div class="donut-wrap" id="exp-donut"></div>
+    </div>
+    <div class="card">
+      <h3>Major Imports: $109B</h3>
+      <div class="donut-wrap" id="imp-donut"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="in">
+  <h2>Currency &amp; Macroeconomic Trends (2021–2026)</h2>
+  <p class="sub"><b>Talvaran Peso (TVP)</b> exchange rate per 1 USD (<b>1 TVP = 0.0796 USD</b> in 2026) alongside GDP sector mix.</p>
+  <div class="two">
+    <div class="card">
+      <h3>TVP / USD Exchange Rate (YoY)</h3>
+      <div id="fx-chart" style="margin-top:12px"></div>
+      <table>
+        <thead><tr><th>Year</th><th>TVP / USD</th><th>YoY Change</th><th>Inflation</th></tr></thead>
+        <tbody>
+          <tr><td><b>2021</b></td><td>13.34</td><td class="neg">+3.0% (weaker)</td><td>4.8%</td></tr>
+          <tr><td><b>2022</b></td><td>13.86</td><td class="neg">+3.9% (weaker)</td><td>6.2%</td></tr>
+          <tr><td><b>2023</b></td><td>13.57</td><td class="pos">-2.1% (stronger)</td><td>4.5%</td></tr>
+          <tr><td><b>2024</b></td><td>13.21</td><td class="pos">-2.6% (stronger)</td><td>3.6%</td></tr>
+          <tr><td><b>2025</b></td><td>12.79</td><td class="pos">-3.2% (stronger)</td><td>3.1%</td></tr>
+          <tr><td><b>2026</b></td><td>12.56</td><td class="pos">-1.8% (stronger)</td><td>2.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Macroeconomic Indicators (2026)</h3>
+      <table>
+        <tbody>
+          <tr><td><b>Population</b></td><td>41.0 million</td></tr>
+          <tr><td><b>Currency</b></td><td>Talvaran Peso (TVP), 1 TVP = $0.0796 USD</td></tr>
+          <tr><td><b>Central Bank Rate</b></td><td>5.25%</td></tr>
+          <tr><td><b>Inflation (CPI)</b></td><td>2.9% YoY</td></tr>
+          <tr><td><b>Unemployment</b></td><td>5.4%</td></tr>
+          <tr><td><b>National Debt</b></td><td>$249.5B (46.2% of GDP)</td></tr>
+          <tr><td><b>Foreign Exchange Reserves</b></td><td>$84.5 billion</td></tr>
+          <tr><td><b>Credit Rating</b></td><td>BBB+ (Stable)</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:20px">GDP by Sector</h3>
+      <div class="bar blue"><div><span>Services, Finance &amp; Maritime Logistics</span><span>58%</span></div><i style="width:100%"></i></div>
+      <div class="bar"><div><span>Industry, Manufacturing &amp; Construction</span><span>22%</span></div><i style="width:38%"></i></div>
+      <div class="bar gold"><div><span>Mining, Oil &amp; Energy</span><span>12%</span></div><i style="width:21%"></i></div>
+      <div class="bar"><div><span>Agriculture, Coffee &amp; Fisheries</span><span>8%</span></div><i style="width:14%"></i></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>National Budget &amp; Public Spending ($135B)</h2>
+  <p class="sub">2026 central government expenditure (~25% of GDP), synced with the <b>$11.8B</b> defense budget.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Budget Allocation: $135B</h3>
+      <div class="donut-wrap" id="bud-donut"></div>
+    </div>
+    <div class="card">
+      <h3>Spending Breakdown by Category</h3>
+      <div class="bar blue"><div><span>Healthcare</span><span>$27.0B (20%)</span></div><i style="width:100%"></i></div>
+      <div class="bar"><div><span>Education &amp; Research</span><span>$24.3B (18%)</span></div><i style="width:90%"></i></div>
+      <div class="bar gold"><div><span>Social Protection &amp; Pensions</span><span>$23.0B (17%)</span></div><i style="width:85%"></i></div>
+      <div class="bar blue"><div><span>Infrastructure, Ports &amp; Energy</span><span>$20.2B (15%)</span></div><i style="width:75%"></i></div>
+      <div class="bar"><div><span>Public Administration &amp; Other</span><span>$16.5B (12%)</span></div><i style="width:61%"></i></div>
+      <div class="bar gold"><div><span>Debt Service &amp; Interest</span><span>$12.2B (9%)</span></div><i style="width:45%"></i></div>
+      <div class="bar"><div><span>Defense &amp; Military</span><span>$11.8B (9%)</span></div><i style="width:44%"></i></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Debt Trend, Trading Partners &amp; Key Industries</h2>
+  <p class="sub">Six-year debt trajectory, primary export/import partners, and major state and private enterprises.</p>
+  <div class="two">
+    <div class="card">
+      <h3>National Debt (% of GDP, 2021 to 2026)</h3>
+      <div id="debt-chart" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>Top Trading Partners (% of Total Trade)</h3>
+      <div class="bar blue"><div><span>1. United States</span><span>26%</span></div><i style="width:100%"></i></div>
+      <div class="bar gold"><div><span>2. China</span><span>22%</span></div><i style="width:85%"></i></div>
+      <div class="bar"><div><span>3. Brazil</span><span>14%</span></div><i style="width:54%"></i></div>
+      <div class="bar blue"><div><span>4. Japan</span><span>11%</span></div><i style="width:42%"></i></div>
+      <div class="bar"><div><span>5. Germany</span><span>9%</span></div><i style="width:35%"></i></div>
+      <div class="bar gold"><div><span>Rest of World</span><span>18%</span></div><i style="width:69%"></i></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Major Domestic Industries &amp; State Companies</h3>
+    <table>
+      <thead><tr><th>Enterprise</th><th>Sector</th><th>Ownership</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><b>PetroTalvara</b></td><td>Oil, Gas &amp; LNG</td><td>State-owned</td><td>National energy producer, refining, and Caribbean LNG export terminals</td></tr>
+        <tr><td><b>Minera del Sol</b></td><td>Mining &amp; Metals</td><td>Mixed / Public</td><td>Andean copper, gold, and emerald extraction and smelting</td></tr>
+        <tr><td><b>Autoridad Portuaria de Dos Mares</b></td><td>Maritime Logistics</td><td>State-owned</td><td>Operates Caribbean and Pacific deep-water container and energy ports</td></tr>
+        <tr><td><b>Industria Naval Talvarana</b></td><td>Shipbuilding &amp; Defense</td><td>State-owned</td><td>Domestic overhaul, patrol boat assembly, and Leopard 2TV modernization</td></tr>
+        <tr><td><b>Café Sierra Alta</b></td><td>Agribusiness</td><td>Private Co-op</td><td>Premium highland coffee, cacao, and tropical export cooperative</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="in">
+  <h2>Armed Forces Snapshot (Synced 2026)</h2>
+  <p class="sub">Allocated <b>$11.8B</b> defense budget (~2.2% of GDP) sustaining a modern, non-aligned two-ocean military.</p>
+  <div class="mil">
+    <div class="card">
+      <b>162 Aircraft</b>
+      <h3>Air Force</h3>
+      <p>50 multirole fighters (Gripen E/F &amp; F-16), 12 M-346FA light attack, 16 Maritime/ISR, 26 transport/tanker, 12 trainers, 46 helicopters.</p>
+    </div>
+    <div class="card">
+      <b>103 Assets</b>
+      <h3>Navy</h3>
+      <p>6 frigates (PPA, La Fayette), 12 corvettes/OPVs, 6 subs + 4 AUVs, 14 amphibious/mine (2 Galicia LPDs), 38 patrol/USVs, 3 auxiliaries, 2 training/survey, 16 helicopters.</p>
+    </div>
+    <div class="card">
+      <b>796 Vehicles</b>
+      <h3>Ground Forces</h3>
+      <p>135,000 active / 320,000 reserve. 96 MBTs (Leopard 2TV, M60A3), 108 light armor/recon, 240 IFVs/APCs, 96 artillery/MLRS, 88 air defense, 140 utility, 28 engineering/support.</p>
+    </div>
+  </div>
+  <div class="links">
+    <a href="Talvaran-Air-Force-2026.html">View Air Force</a>
+    <a href="Talvaran-Navy-2026.html">View Navy</a>
+    <a href="Talvaran-Ground-Forces-2026.html">View Ground Forces</a>
+    <a href="Talvaran-Units-2026.html">View Combat Units</a>
+  </div>
+</div></section>
+
+<script>{
+function donut(elId, data, centerTop, centerSub){
+  const total=data.reduce((s,d)=>s+d.v,0), r=62, cx=85, cy=85, sw=26, C=2*Math.PI*r;
+  let off=0;
+  const segs=data.map(d=>{
+    const frac=d.v/total, len=frac*C, s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${d.c}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    off+=len;return s;
+  }).join('');
+  const leg=data.map(d=>`<div class="leg-row"><span class="leg-l"><i class="dot" style="background:${d.c}"></i>${d.n}</span><span class="leg-v">$${d.v}B (${Math.round(d.v/total*100)}%)</span></div>`).join('');
+  document.getElementById(elId).innerHTML=`<svg viewBox="0 0 170 170" role="img" aria-label="${centerTop} donut chart">${segs}<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="22" fill="#14213d">${centerTop}</text><text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${centerSub}</text></svg><div class="legend">${leg}</div>`;
+}
+donut('exp-donut',[
+  {n:'Refined Petroleum & LNG',v:34,c:'#14213d'},
+  {n:'Copper, Gold & Emeralds',v:26,c:'#2563eb'},
+  {n:'Coffee, Cacao & Produce',v:21,c:'#b88918'},
+  {n:'Chemicals & Manufactures',v:19,c:'#0284c7'},
+  {n:'Port & Transit Services',v:18,c:'#64748b'}
+],'$118B','TOTAL EXPORTS');
+
+donut('imp-donut',[
+  {n:'Machinery & Electronics',v:34,c:'#14213d'},
+  {n:'Vehicles & Defense Systems',v:24,c:'#2563eb'},
+  {n:'Industrial Chemicals & Fuel',v:20,c:'#0284c7'},
+  {n:'Food & Consumer Goods',v:17,c:'#b88918'},
+  {n:'Steel & Construction Mat.',v:14,c:'#64748b'}
+],'$109B','TOTAL IMPORTS');
+
+donut('bud-donut',[
+  {n:'Healthcare',v:27.0,c:'#2563eb'},
+  {n:'Education & Research',v:24.3,c:'#14213d'},
+  {n:'Social Protection',v:23.0,c:'#b88918'},
+  {n:'Infrastructure & Energy',v:20.2,c:'#0284c7'},
+  {n:'Public Admin & Other',v:16.5,c:'#64748b'},
+  {n:'Debt Service',v:12.2,c:'#94a3b8'},
+  {n:'Defense & Military',v:11.8,c:'#0f172a'}
+],'$135B','ANNUAL BUDGET');
+
+// FX Line Chart (TVP per 1 USD, 2021-2026)
+const pts=[{y:2021,v:13.34},{y:2022,v:13.86},{y:2023,v:13.57},{y:2024,v:13.21},{y:2025,v:12.79},{y:2026,v:12.56}];
+const W=460,H=155,px=42,py=18,pw=W-px-20,ph=H-py-28,min=12.2,max=14.1;
+const x=i=>px+i*(pw/(pts.length-1)), y=v=>py+ph-((v-min)/(max-min))*ph;
+const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+const area=`${line} L${x(pts.length-1).toFixed(1)},${py+ph} L${px},${py+ph} Z`;
+const grid=[12.5,13.0,13.5,14.0].map(g=>`<line x1="${px}" y1="${y(g)}" x2="${W-20}" y2="${y(g)}" stroke="#e2e8f0" stroke-width="1"/><text x="${px-8}" y="${y(g)+4}" text-anchor="end" font-size="10.5" fill="#64748b">${g.toFixed(1)}</text>`).join('');
+const dots=pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.5"/><text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${p.y}</text><text x="${x(i)}" y="${y(p.v)-9}" text-anchor="middle" font-size="10" font-weight="700" fill="#14213d">${p.v.toFixed(2)}</text>`).join('');
+document.getElementById('fx-chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Talvaran Peso exchange rate per USD from 2021 to 2026">${grid}<path d="${area}" fill="#2563eb" opacity=".1"/><path d="${line}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`;
+
+const dpts=[{y:2021,v:49.8},{y:2022,v:51.2},{y:2023,v:49.5},{y:2024,v:48.1},{y:2025,v:47.0},{y:2026,v:46.2}];
+const dmin=44,dmax=53;
+const dy=v=>py+ph-((v-dmin)/(dmax-dmin))*ph;
+const dline=dpts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${dy(p.v).toFixed(1)}`).join(' ');
+const darea=`${dline} L${x(dpts.length-1).toFixed(1)},${py+ph} L${px},${py+ph} Z`;
+const dgrid=[45,47,49,51,53].map(g=>`<line x1="${px}" y1="${dy(g)}" x2="${W-20}" y2="${dy(g)}" stroke="#e2e8f0" stroke-width="1"/><text x="${px-8}" y="${dy(g)+4}" text-anchor="end" font-size="10.5" fill="#64748b">${g}%</text>`).join('');
+const ddots=dpts.map((p,i)=>`<circle cx="${x(i)}" cy="${dy(p.v)}" r="4" fill="#14213d" stroke="#fff" stroke-width="1.5"/><text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${p.y}</text><text x="${x(i)}" y="${dy(p.v)-9}" text-anchor="middle" font-size="10" font-weight="700" fill="#14213d">${p.v.toFixed(1)}%</text>`).join('');
+document.getElementById('debt-chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="National debt as percent of GDP from 2021 to 2026">${dgrid}<path d="${darea}" fill="#14213d" opacity=".08"/><path d="${dline}" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>${ddots}</svg>`;
+}</script></body></html>

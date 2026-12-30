@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talvaran Ground Forces 2026</title>
+<link rel="icon" type="image/png" href="talvara-coat-of-arms.png">
+<meta name="description" content="Interactive infographic of the modern Talvaran Ground Forces circa 2026: all 796 armored vehicles and artillery systems drawn from above to one scale. Tap a vehicle for its card, filter by role, rank by weight, speed, range or age, and compare two side by side.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#eef2f6;--ink:#102033;--red:#c2621a;--paper:#fff;--soft:#f6f7f9;--onred:#fff;--border:#d8dee6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4.5vw,38px)}h2{font-size:clamp(24px,3.5vw,32px)}p{margin:0;max-width:66ch}
+.band{padding:clamp(24px,3.5vw,42px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,select{font:600 14px inherit;color:inherit;min-height:40px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;padding:6px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}svg{display:block}
+.govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(5vw,16px)}
+.govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.govbar a{color:#f5d27a;text-decoration:none;font-weight:600}
+.adm{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:4px;flex:none}
+.adm img{width:58px;height:68px;object-fit:cover;object-position:top;border:1.5px solid #c5a467;flex:none}
+.adm .r{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#f5d27a;font-weight:700}
+.adm b{display:block;font-family:Georgia,serif;font-size:15.5px;color:#fff;margin:2px 0}
+.adm span{font-size:11.5px;color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div class="govbar"><div class="in">
+  <span><b>EJÉRCITO DE LA REPÚBLICA DE TALVARA</b> · Official 2026 Ground Forces Register</span>
+  <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal (talvara.gov.tv)</a>
+</div></div>
+
+<style>
+#apron{background:var(--sky);padding-top:0;padding-bottom:0}
+.hero-navy{background:#102033;color:#fff;margin:0 calc(-1*max(5vw,16px)) 20px;padding:24px max(5vw,16px);border-bottom:3px solid #c2621a}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.top .brand{display:flex;gap:14px;align-items:center}.top img.coa{width:56px;height:auto;flex:none}
+.top p{margin-top:4px;color:#cbd5e1;font-size:14px}
+#roles{gap:6px}#roles button{padding:6px 11px;font-size:14px}
+#fleet{--m:2.2px;display:flex;flex-wrap:wrap;gap:18px 28px;margin:20px 0 24px}
+@media(min-width:600px){#fleet{--m:2.6px}}@media(min-width:1000px){#fleet{--m:3.0px}}
+.grp.off{display:none}.one .grp{zoom:1.45}.one h3{font-size:14px}@media(max-width:600px){#roles{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*max(5vw,16px));padding:3px 0}#roles button{flex:none}}
+.grp h3{font-size:19px;margin-bottom:6px}
+.ac+.ac{margin-top:4px}.ac{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.ac svg{fill:var(--ink);stroke:var(--ink);cursor:pointer;overflow:visible}
+.ac svg.on{fill:var(--red);stroke:var(--red)}
+#pick{position:sticky;bottom:0;background:var(--ink);color:var(--paper);margin:0 calc(-1*max(5vw,16px));padding:10px max(5vw,16px)}
+#pick .in{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#pick b{font-size:18px;display:block;line-height:1.2}#pick span{font-size:14px}
+#pick button{background:var(--red);color:var(--onred);border:0;flex:none}
+</style>
+<section class="band" id="apron"><div class="hero-navy"><div class="in"><div class="top">
+  <div class="brand">
+    <img class="coa" src="talvara-coat-of-arms.png" alt="Coat of Arms of the Republic of Talvara">
+    <div><h1>Talvaran Ground Forces, 2026</h1><p>All 796 armored vehicles and artillery systems, drawn from above to one scale, largest first in each role. Tap any vehicle.</p></div>
+  </div>
+  <div class="adm">
+    <img src="general.jpg" alt="Gen. Orvian Valdoro">
+    <div>
+      <div class="r">Chief of Military Staff</div>
+      <b>Gen. Orvian Valdoro</b>
+      <span>Commander, Ground Forces</span>
+    </div>
+  </div>
+</div></div></div><div class="in">
+<div class="row" id="roles" role="group" aria-label="Highlight a role"></div>
+<div id="fleet"></div></div>
+<div id="pick" aria-live="polite"><div class="in"><div><b id="pn"></b><span id="pr"></span></div><button id="go">View card</button></div></div>
+</section>
+
+<style>
+#card .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#plate{background:var(--soft);border-radius:4px;padding:12px}#big{width:100%;height:clamp(300px,52vw,520px);fill:var(--ink);stroke:var(--ink)}
+#big text{stroke:none;fill:var(--ink);font-weight:700}#big .dim{stroke:var(--red);fill:none}
+#card .qty{display:flex;align-items:baseline;gap:10px;margin:10px 0}#card .n{font-size:72px;color:var(--red)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:20px 0}dt{font-size:14px}dd{margin:0;font-weight:700;font-size:20px;line-height:1.2}
+@media(max-width:680px){#card .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="card"><div class="in">
+<div id="plate"><svg id="big" role="img"></svg></div>
+<div><p id="crole"></p><h2 id="cname"></h2><div class="qty"><span class="n" id="cn"></span><span id="cshare"></span></div>
+<p id="cuse" style="font-weight:700"></p><p id="cnote" style="margin-top:8px"></p><dl id="cstats"></dl>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="tocmp">Compare this</button></div></div>
+</div></section>
+
+<style>
+#rank{background:var(--soft)}#rank .row{margin:16px 0}
+#bars{columns:2;column-gap:40px}
+#bars button{display:grid;grid-template-columns:8.8em minmax(0,1fr) 5.6em;gap:10px;align-items:center;width:100%;border:0;padding:4px 0;text-align:left;break-inside:avoid;border-radius:0;font-size:15px}
+#bars i,.hb i{display:block;height:18px;background:var(--ink);transition:width .3s}
+#bars .on{color:var(--red)}#bars .on i{background:var(--red)}#bars em{font-style:normal;font-weight:700;text-align:right}
+@media(max-width:760px){#bars{columns:1}}
+</style>
+<section class="band" id="rank"><div class="in"><h2>Rank the fleet</h2>
+<div class="row" id="mets" role="group" aria-label="Rank by"></div><div id="bars"></div></div></section>
+
+<style>
+#cmp{background:var(--sky)}#picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}#picks select{width:100%;background:var(--paper)}#picks label{font-weight:700}
+#duo{width:100%;height:clamp(240px,42vw,430px);overflow:visible}
+#cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px;margin-top:22px}
+#cb h3{font-size:20px;margin-bottom:6px}.hb{display:grid;grid-template-columns:minmax(0,1fr) 5.8em;gap:10px;align-items:center;font-weight:700}.hb em{font-style:normal;text-align:right}.hb.b i{background:var(--red)}
+</style>
+<section class="band" id="cmp"><div class="in"><h2>Compare two, same scale</h2>
+<div id="picks"><label>Dark<select id="sa"></select></label><label style="color:var(--red)">Red<select id="sb" style="color:var(--ink)"></select></label></div>
+<svg id="duo" role="img" aria-label="The two chosen vehicles drawn to the same scale"></svg><div id="cb"></div></div></section>
+
+<style>
+#mix .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px;margin:22px 0}
+#mix .mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px 28px;margin:18px 0 26px;padding:16px 20px;background:var(--soft);border-radius:4px}
+#mix .mp b{display:block;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:34px;line-height:1.05;color:var(--red)}
+#mix .mp span{font-size:14px;font-weight:600}
+#mix h3{font-size:22px;margin-bottom:10px}.mx{margin-bottom:12px}.mx div{display:flex;justify-content:space-between;font-weight:600}.mx i{display:block;height:20px;background:var(--ink);margin-top:3px}.mx.hot i{background:var(--red)}
+#mix small{font-size:14px;display:block;max-width:75ch}
+</style>
+<section class="band" id="mix"><div class="in"><h2 id="mixhead">European armor meets US and regional platforms</h2>
+<div class="mp">
+  <div><b>135,000</b><span>Active Ground Forces (~65,000 career, ~70,000 conscripts)</span></div>
+  <div><b>320,000</b><span>Trained Reserve (12-month mandatory male service)</span></div>
+  <div><b>455,000</b><span>Total Mobilizable Land Force (41M population)</span></div>
+</div>
+<div class="two"><div><h3>Largest families</h3><div id="fam"></div></div><div><h3>Where the designs come from</h3><div id="org"></div></div></div>
+<small>Talvara is fictional; located on the northern coast of South America with a non-aligned posture, its 2026 ground forces pair modern European armor, IFVs, and artillery with US, Austrian, British, and Brazilian platforms. Weights, speeds, ranges, dimensions, and dates are rounded approximations for the real vehicles. Outlines are simplified top-down silhouettes, and the emblem is an invented placeholder.</small></div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script>{
+const $=i=>document.getElementById(i);
+const R=['Main Battle Tanks','Light Armor & Recon','IFVs & APCs','Self-Propelled Artillery','Air Defense','Tactical Utility','Engineering & Support'];
+// Data: [name, qty, role, use, origin, family, speed_kmh, range_km, year, crew, length_m, width_m, weight_t, shape_cfg, note]
+const D=[
+['Leopard 2TV',48,0,'Modernized main battle tank (2PL-style)','Germany / Talvara','Leopard 2',68,500,1985,'4',9.67,3.70,59.2,{type:'tank',gun:3.4,tur:.48},'Domestically modernized Leopard 2A4s (similar to Poland’s Leopard 2PL) fitted with modular turret armor, 3rd-generation thermal optics, electric turret drives, and programmable 120 mm ammunition.'],
+['M60A3 TTS',48,0,'Modernized main battle tank','USA','M60',48,480,1960,'4',9.44,3.63,52.6,{type:'tank',gun:3.2,tur:.48},'Upgraded 105 mm main battle tanks equipped with Tank Thermal Sight (TTS) and laser rangefinder, serving alongside Talvara’s Leopard 2TV fleet.'],
+['SK-105 Kürassier',36,1,'105 mm mountain & jungle light tank','Austria','SK-105',70,520,1967,'3',7.76,2.50,17.7,{type:'tank',gun:2.4,tur:.46},'Lightweight 105 mm tracked tank destroyer suited for narrow Andean bridges and soft jungle terrain.'],
+['EE-9 Cascavel',48,1,'6×6 armored reconnaissance vehicle','Brazil','Cascavel',100,880,1974,'3',6.20,2.64,13.4,{type:'apc',w8:1,tur:.44},'Rugged South American 6×6 armored car armed with a 90 mm gun for rapid border reconnaissance.'],
+['FV101 Scorpion',24,1,'76 mm tracked reconnaissance light tank','UK','CVR(T)',72,640,1969,'3',5.29,2.13,8.0,{type:'tank',gun:1.6,tur:.46},'Ultra-lightweight aluminum-hulled CVR(T) reconnaissance tank capable of crossing soft jungle terrain and airlift by C-130 or KC-390.'],
+['LAV III',120,2,'8×8 wheeled infantry fighting vehicle','Canada / USA','LAV III',100,450,1999,'3+7',6.98,2.70,18.0,{type:'ifv',gun:1.5,tur:.42},'High-mobility 8×8 wheeled IFV armed with a 25 mm Bushmaster chain gun, forming the backbone of Talvara’s mechanized brigades.'],
+['VBTP-MR Guarani',60,2,'6×6 amphibious armored carrier','Brazil','Guarani',110,600,2009,'2+9',6.91,2.70,18.3,{type:'apc',w8:1},'Modern Brazilian 6×6 amphibious troop carrier built for river crossings and jungle operations.'],
+['M113A3',60,2,'Tracked armored personnel carrier','USA','M113',66,480,1960,'2+11',4.86,2.69,12.3,{type:'apc'},'Upgraded aluminum-hulled tracked carriers serving in mortar, command, ambulance, and infantry support roles.'],
+['CAESAR 6×6',36,3,'155 mm wheeled self-propelled howitzer','France','CAESAR',90,600,2008,'5',10.00,2.55,17.7,{type:'truck_spg',gun:4.2},'Highly mobile 6×6 truck-mounted 155 mm howitzer designed for rapid shoot-and-scoot counter-battery survival.'],
+['K105A1',36,3,'105 mm wheeled self-propelled howitzer','South Korea','K105A1',90,700,2017,'5',7.10,2.50,18.0,{type:'truck_spg',gun:2.6},'Automated 105 mm truck-mounted howitzer providing rapid, lightweight fire support for mountain and motorized brigades.'],
+['Astros II',24,3,'Modular multiple rocket launcher','Brazil','Astros',90,480,1983,'3',7.00,2.40,10.0,{type:'mlrs'},'6×6 saturation rocket artillery system capable of firing 127 mm to 300 mm rockets and coastal-defense salvos.'],
+['NASAMS III',24,4,'Medium-range mobile SAM launcher','Norway / USA','NASAMS',85,500,1998,'2',7.50,2.50,12.0,{type:'sam'},'Networked surface-to-air missile launcher firing AMRAAM and AIM-9X interceptors to protect cities and airbases.'],
+['VL MICA / SAMP-T',16,4,'Medium/long-range mobile SAM launcher','France / Italy','MICA / Aster',85,600,2008,'3',9.20,2.55,18.0,{type:'sam'},'Franco-Italian mobile surface-to-air missile launchers sharing MICA and Aster 30 interceptors with Talvara’s Gowind corvettes and PPA frigates.'],
+['Gepard 1A2',24,4,'Self-propelled anti-aircraft gun','Germany','Gepard',65,550,1976,'3',7.68,3.27,47.5,{type:'spaag'},'Twin 35 mm radar-guided anti-aircraft tank providing point defense against drones and low-flying strike aircraft.'],
+['VAMTAC Mistral',24,4,'4×4 short-range mobile SAM (SHORAD)','Spain / France','VAMTAC',130,600,2016,'2',4.84,2.17,5.8,{type:'car',tur:.58},'Light mobile SHORAD turret firing Mistral IR missiles, mounted directly on Talvara’s existing VAMTAC ST5 chassis for seamless logistics.'],
+['VAMTAC ST5',140,5,'4×4 tactical utility vehicle','Spain','VAMTAC',135,600,1998,'4',4.84,2.17,5.3,{type:'car'},'High-mobility armored 4×4 reconnaissance, command, and anti-tank missile carrier.'],
+['Biber AVLB',8,6,'Armored vehicle-launched bridge','Germany','Biber',62,550,1973,'2',11.82,4.00,45.3,{type:'spg',tur:.5},'German-designed tracked bridgelayer deploying a 22 m MLC 50 bridge to keep Leopard 2TV and M60A3 units moving across rivers and jungle ravines.'],
+['Bergepanzer 3 Büffel',8,6,'Armored recovery vehicle (ARV)','Germany','Leopard 2',68,450,1992,'3',9.08,3.54,54.3,{type:'tank',tur:.42},'Leopard 2-based armored recovery vehicle equipped with a 30-tonne crane and heavy winch for battlefield tank recovery.'],
+['Exocet Coastal (MM40)',6,6,'Mobile coastal defense battery','France','Exocet',85,600,2005,'4',9.80,2.55,19.0,{type:'mlrs'},'Truck-mounted anti-ship missile batteries sharing MM40 Exocet rounds with Talvara’s La Fayette and Gowind ships to defend both coasts.'],
+['GM400 / ARTHUR Radar',6,6,'Air defense & counter-battery radar','France / Sweden','Radar',80,500,2008,'2',8.20,2.55,15.0,{type:'sam'},'Mobile long-range 3D air-surveillance and artillery-tracking radars feeding data to VL MICA/SAMP-T, NASAMS, and CAESAR batteries.']
+].sort((a,b)=>a[2]-b[2]||b[10]-a[10]||b[12]-a[12]||b[1]-a[1]).map((a,i)=>({i,n:a[0],q:a[1],r:a[2],use:a[3],o:a[4],f:a[5],v:a[6],km:a[7],y:a[8],crew:a[9],L:a[10],W:a[11],t:a[12],g:a[13],note:a[14]}));
+
+const T=D.reduce((s,d)=>s+d.q,0),fmt=n=>n.toLocaleString('en-US');
+const label=d=>d.n;
+
+function shape(d){
+  const L=d.L, W=d.W, hw=W/2, g=d.g;
+  if(g.type==='tank'||g.type==='ifv'||g.type==='spg'){
+    const hl=L-(g.gun?g.gun*.55:0), ty=hl*(g.tur||.46);
+    const tw=hw*.62, tl=hl*.34;
+    return `<g stroke="none">
+      <rect x="${-hw}" y="${L-hl}" width="${W}" height="${hl}" rx=".25"/>
+      <rect x="${-hw*.88}" y="${L-hl+.15}" width="${hw*.28}" height="${hl-.3}" rx=".1" fill="var(--paper)" opacity=".22"/>
+      <rect x="${hw*.60}" y="${L-hl+.15}" width="${hw*.28}" height="${hl-.3}" rx=".1" fill="var(--paper)" opacity=".22"/>
+      <rect x="${-tw}" y="${ty-tl/2}" width="${tw*2}" height="${tl}" rx=".35" fill="var(--paper)" opacity=".32"/>
+      ${g.gun?`<rect x="-.11" y="0" width=".22" height="${ty}"/>`:''}
+    </g>`;
+  }
+  if(g.type==='spaag'){
+    return `<g stroke="none">
+      <rect x="${-hw}" y="0" width="${W}" height="${L}" rx=".25"/>
+      <rect x="${-hw*.58}" y="${L*.28}" width="${hw*1.16}" height="${L*.38}" rx=".35" fill="var(--paper)" opacity=".32"/>
+      <rect x="${-hw*.72}" y="${L*.08}" width=".16" height="${L*.35}"/>
+      <rect x="${hw*.56}" y="${L*.08}" width=".16" height="${L*.35}"/>
+    </g>`;
+  }
+  if(g.type==='truck_spg'){
+    return `<g stroke="none">
+      <rect x="${-hw}" y="${L*.28}" width="${W}" height="${L*.72}" rx=".2"/>
+      <rect x="${-hw*.9}" y="${L*.28}" width="${hw*1.8}" height="${L*.22}" rx=".2" fill="var(--paper)" opacity=".3"/>
+      <rect x="-.1" y="0" width=".2" height="${L*.72}"/>
+    </g>`;
+  }
+  if(g.type==='mlrs'||g.type==='sam'){
+    return `<g stroke="none">
+      <rect x="${-hw}" y="0" width="${W}" height="${L}" rx=".2"/>
+      <rect x="${-hw*.88}" y="${L*.04}" width="${hw*1.76}" height="${L*.22}" rx=".15" fill="var(--paper)" opacity=".3"/>
+      <rect x="${-hw*.78}" y="${L*.34}" width="${hw*1.56}" height="${L*.58}" rx=".15" fill="var(--paper)" opacity=".38"/>
+    </g>`;
+  }
+  // APC / Car
+  return `<g stroke="none">
+    <rect x="${-hw}" y="0" width="${W}" height="${L}" rx=".3"/>
+    <rect x="${-hw*.7}" y="${L*.12}" width="${hw*1.4}" height="${L*.74}" rx=".2" fill="var(--paper)" opacity=".24"/>
+    ${g.tur?`<circle cx="0" cy="${L*g.tur}" r="${hw*.42}" fill="var(--paper)" opacity=".38"/>`:''}
+  </g>`;
+}
+
+const ext=d=>[0,d.L,d.W];
+const RO=R.map((_,j)=>j),LEO=D.findIndex(d=>d.n==='Leopard 2TV'),PZH=D.findIndex(d=>d.n==='CAESAR 6×6');
+let S={sel:0,role:-1,met:0,a:LEO,b:PZH,v:2026};
+
+$('defs').innerHTML=D.map(d=>`<g id="t${d.i}">${shape(d)}</g>`).join('');
+$('fleet').innerHTML=RO.map(j=>{
+  const r=R[j],g=D.filter(d=>d.r===j);
+  return `<div class="grp" data-r="${j}"><h3>${r}, ${g.reduce((s,d)=>s+d.q,0)}</h3>${[...new Set(g.map(d=>d.f))].map(f=>`<div class="ac">${g.filter(d=>d.f===f).map(d=>{
+    const[y0,y1,w]=ext(d),W=w+0.8,H=y1-y0+0.8;
+    return `<svg data-i="${d.i}" style="width:calc(${W.toFixed(1)}*var(--m));height:calc(${H.toFixed(1)}*var(--m))" viewBox="${-W/2} ${y0-.4} ${W} ${H}"><title>${label(d)}</title><rect x="${-W/2}" y="${y0-.4}" width="${W}" height="${H}" fill="transparent" stroke="none"/><use href="#t${d.i}"/></svg>`.repeat(d.q);
+  }).join('')}</div>`).join('')}</div>`;
+}).join('');
+
+$('roles').innerHTML=[-1,...RO].map(j=>`<button data-r="${j}">${j<0?'All roles':R[j]}</button>`).join('');
+const M=[['Number',d=>d.q,''],['Weight',d=>d.t,' t'],['Top speed',d=>d.v,' km/h'],['Range',d=>d.km,' km'],['Length',d=>d.L,' m']];
+$('mets').innerHTML=M.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('');
+$('sa').innerHTML=$('sb').innerHTML=D.map(d=>`<option value="${d.i}">${label(d)}</option>`).join('');
+
+function big(){
+  const d=D[S.sel],[y0,y1,w]=ext(d),fs=Math.max(y1-y0,d.W)/20,H=y1-y0+fs*4,W=Math.max(d.W,w)+fs*10,y=y1+fs*1.1,x=d.W/2+fs*1.1,sw=fs*.09;
+  $('big').setAttribute('viewBox',`${-W/2} ${y0-fs*.8} ${W} ${H}`);
+  $('big').setAttribute('aria-label',d.n+' seen from above');
+  $('big').innerHTML=shape(d)+`<g class="dim" stroke-width="${sw}"><path d="M${-w/2} ${y}H${w/2}M${-w/2} ${y-fs*.4}v${fs*.8}M${w/2} ${y-fs*.4}v${fs*.8}M${x} 0V${d.L}M${x-fs*.4} 0h${fs*.8}M${x-fs*.4} ${d.L}h${fs*.8}"/></g><text x="0" y="${y+fs*1.35}" font-size="${fs}" text-anchor="middle">${w.toFixed(2)} m width</text><text x="${x+fs*.4}" y="${d.L/2}" font-size="${fs}">${d.L} m</text>`;
+}
+
+function card(){
+  const d=D[S.sel];
+  document.querySelectorAll('.ac svg').forEach(s=>s.classList.toggle('on',+s.dataset.i===d.i));
+  $('pn').textContent=`${d.n}, ${d.q} vehicles`;$('pr').textContent=d.use;
+  $('crole').textContent=R[d.r];$('cname').textContent=d.n;$('cn').textContent=d.q;$('cshare').textContent=`in service, ${(d.q/T*100).toFixed(1)}% of the fleet`;
+  $('cuse').textContent=d.use;$('cnote').textContent=d.note;
+  $('cstats').innerHTML=[['Weight',`about ${fmt(d.t)} t`],['Top speed',`about ${d.v} km/h`],['Range',`about ${fmt(d.km)} km`],['Crew',d.crew],['Design introduced',d.y],['Design origin',d.o],['Dimensions',`${d.L} m × ${d.W} m`]].map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
+  big();rank();
+}
+
+function rank(){
+  const m=M[S.met],mx=Math.max(...D.map(m[1]));
+  $('mets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.met));
+  $('bars').innerHTML=[...D].sort((a,b)=>m[1](b)-m[1](a)).map(d=>`<button data-i="${d.i}" class="${d.i===S.sel?'on':''}"><span>${label(d)}</span><i style="width:${m[1](d)/mx*100}%"></i><em>${fmt(m[1](d))}${m[2]}</em></button>`).join('');
+}
+
+function role(){
+  $('fleet').classList.toggle('one',S.role>=0);
+  $('roles').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.role));
+  document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('off',S.role>=0&&+g.dataset.r!==S.role));
+}
+
+function cmp(){
+  const a=D[S.a],b=D[S.b],A=ext(a),B=ext(b),g=1.5,W=A[2]+B[2]+g*3,H=Math.max(A[1]-A[0],B[1]-B[0])+1.5;
+  $('sa').value=S.a;$('sb').value=S.b;$('duo').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('duo').innerHTML=[[a,A,g+A[2]/2,'--ink'],[b,B,g*2+A[2]+B[2]/2,'--red']].map(([d,e,x,c])=>`<g transform="translate(${x} ${H-.75-e[1]})" style="fill:var(${c});stroke:var(${c})">${shape(d)}</g>`).join('');
+  $('cb').innerHTML=M.map(m=>{const p=m[1](a),q=m[1](b),x=Math.max(p,q);return `<div><h3>${m[0]}</h3><div class="hb"><i style="width:${p/x*100}%"></i><em>${fmt(p)}${m[2]}</em></div><div class="hb b"><i style="width:${q/x*100}%"></i><em>${fmt(q)}${m[2]}</em></div></div>`}).join('');
+}
+
+const see=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const pick=i=>{S.sel=(i+D.length)%D.length;card()};
+$('fleet').onclick=e=>{const s=e.target.closest('svg');if(s){const d=D[+s.dataset.i];if(S.role>=0&&S.role!==d.r){S.role=-1;role()}pick(d.i)}};
+$('roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.role=+b.dataset.r;role();if(S.role>=0)pick(D.find(d=>d.r===S.role).i)};
+$('go').onclick=()=>see('card');$('prev').onclick=()=>pick(S.sel-1);$('next').onclick=()=>pick(S.sel+1);
+$('tocmp').onclick=()=>{S.a=S.sel;if(S.b===S.a)S.b=S.a===PZH?LEO:PZH;cmp();see('cmp')};
+$('mets').onclick=e=>{const b=e.target.closest('button');if(b){S.met=+b.dataset.m;rank()}};
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);see('card')}};
+$('sa').onchange=e=>{S.a=+e.target.value;cmp()};$('sb').onchange=e=>{S.b=+e.target.value;cmp()};
+
+const tally=(k,n)=>Object.entries(D.reduce((o,d)=>(o[d[k]]=(o[d[k]]||0)+d.q,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const rows=(l,hot,mx)=>l.map(([n,q],i)=>`<div class="mx ${i<hot?'hot':''}"><div><span>${n}</span><span>${q}</span></div><i style="width:${q/mx*100}%"></i></div>`).join('');
+const fams=tally('f',8),orgs=tally('o',8);
+$('fam').innerHTML=rows(fams,2,fams[0][1]);$('org').innerHTML=rows(orgs,2,orgs[0][1]);
+
+const start=s=>{if(s?.v===2026)Object.assign(S,s);role();card();cmp()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
