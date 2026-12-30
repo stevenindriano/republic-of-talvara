@@ -20,7 +20,7 @@ h3{font-size:17px;margin-bottom:8px}
 .govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(4vw,16px)}
 .govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .govbar b{color:#fff;font-weight:600;letter-spacing:.03em}
-#hdr{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;border-bottom:3px solid var(--accent);padding:24px max(4vw,16px) 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#hdr{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--accent);padding:24px max(4vw,16px) 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px}
 .brand{display:flex;align-items:center;gap:18px}
 .brand img.coa{width:58px;height:auto;flex:none}
@@ -85,7 +85,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .fbot{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#8a99aa}
 .leader-card{position:relative;display:flex;gap:18px;align-items:center;border:1px solid var(--border);background:#f8f9fb;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .18s ease,background-color .18s ease}
 .leader-card:hover{border-color:var(--link);background:#fff}
-.wiki-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:320px;max-width:90vw;background:#fff;border:1px solid #a2a9b1;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;display:flex;gap:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;z-index:50;pointer-events:none}
+.wiki-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:320px;max-width:90vw;background:#fff;border:1px solid #a2a9b1;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;display:flex;gap:12px;opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;z-index:200;pointer-events:none}
 .leader-card:hover .wiki-pop{opacity:1;visibility:visible;transform:translateY(0)}
 .wiki-pop img{width:64px;height:76px;object-fit:cover;object-position:top;border:1px solid #a2a9b1;flex:none}
 .wiki-pop b{display:block;font-family:Georgia,serif;font-size:14.5px;color:#000;margin-bottom:2px}
@@ -889,9 +889,9 @@ function donut(elId, data, centerTop, centerSub){
   document.getElementById(elId).innerHTML=`<svg viewBox="0 0 160 160" role="img" aria-label="${centerTop} chart">${segs}<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="20" fill="#0f1f3d">${centerTop}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${centerSub}</text></svg><div class="legend">${leg}</div>`;
 }
 donut('eth-donut',[
-  {n:'Mestizo',v:47,c:'#0f1f3d'},
+  {n:'Mestizo',v:49,c:'#0f1f3d'},
   {n:'Caucasian',v:28,c:'#1d4ed8'},
-  {n:'Afro-Talvaran',v:14,c:'#e06d1b'},
+  {n:'Afro-Talvaran',v:12,c:'#e06d1b'},
   {n:'Indigenous',v:8,c:'#c4941a'},
   {n:'Other / Asian / Arab',v:3,c:'#64748b'}
 ],'41.0M','ETHNICITY');
