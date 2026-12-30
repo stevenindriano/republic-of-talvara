@@ -1,5 +1,13 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/Talvara-Superapp-2026.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "all" }
+      ]
+    }
   ]
 }
