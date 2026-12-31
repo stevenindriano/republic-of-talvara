@@ -42,7 +42,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(min-width:600px){#fleet{--m:0.85px}}@media(min-width:1000px){#fleet{--m:1.05px}}
 .grp.off{display:none}.one .grp{zoom:1.35}.one h3{font-size:14px}@media(max-width:600px){#roles{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*max(5vw,16px));padding:3px 0}#roles button{flex:none}}
 .grp h3{font-size:19px;margin-bottom:6px}
-.ac+.ac{margin-top:4px}.ac{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ac+.ac{margin-top:4px}.ac{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
 .ac svg{fill:var(--ink);stroke:var(--ink);cursor:pointer;overflow:visible}
 .ac svg.on{fill:var(--red);stroke:var(--red)}
 #pick{position:sticky;bottom:0;background:var(--ink);color:var(--paper);margin:0 calc(-1*max(5vw,16px));padding:10px max(5vw,16px)}
@@ -242,7 +242,6 @@ $('fleet').innerHTML=RO.map(j=>{
   const r=R[j],g=D.filter(d=>d.r===j);
   return `<div class="grp" data-r="${j}"><h3>${r}, ${g.reduce((s,d)=>s+d.q,0)}</h3>${[...new Set(g.map(d=>d.f))].map(f=>{
     const items=g.filter(d=>d.f===f);
-    if(f==='LPD') items.sort((a,b)=>(a.n==='San Giorgio-class'?-1:b.n==='San Giorgio-class'?1:0));
     return `<div class="ac">${items.map(d=>{
     const[y0,y1,w]=ext(d),W=w+4,H=y1-y0+4;
     return Array.from({length:d.q},(_,k)=>`<svg data-i="${d.i}" style="width:calc(${W.toFixed(1)}*var(--m));height:calc(${H.toFixed(1)}*var(--m))" viewBox="${-W/2} ${y0-2} ${W} ${H}"><title>${d.ships[k]} (${label(d)})</title><rect x="${-W/2}" y="${y0-2}" width="${W}" height="${H}" fill="transparent" stroke="none"/><use href="#t${d.i}"/></svg>`).join('');
