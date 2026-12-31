@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>National Police &amp; Public Safety — Republic of Talvara</title>
+<link rel="icon" type="image/png" href="Talvara-CoA-2.png">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Official National Police and Public Safety portal of the Republic of Talvara: divisions, uniforms, regional commands, and emergency services.">
+<style>
+:root{--navy:#102033;--slate:#3c4d5e;--muted:#64748b;--accent:#c2621a;--link:#1d4e89;--bg:#f6f7f9;--paper:#fff;--border:#d8dee6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--navy);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.22;margin:0;color:var(--navy)}
+h1{font-size:clamp(24px,3.4vw,34px);color:#fff}
+h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:4px}
+h3{font-size:17px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.in{max-width:1180px;margin:auto}
+.govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(4vw,16px)}
+.govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.govbar a{color:#e2e8f0;text-decoration:none;font-weight:600}.govbar a:hover{color:#fff;text-decoration:underline}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--accent);padding:24px max(4vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img.coa{width:56px;height:auto;flex:none}
+.brand .domain{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6dde6;font-weight:600;margin-bottom:3px}
+.brand p{margin:4px 0 0;color:#b8c4d0;font-size:13.5px}
+.flag{width:90px;height:auto;border:1px solid rgba(255,255,255,.3);flex:none}
+main{padding:28px max(4vw,16px) 48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.kpi{background:var(--paper);padding:16px 18px}
+.kpi b{display:block;font-family:Georgia,serif;font-weight:700;font-size:23px;color:var(--navy);line-height:1.15}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--border);padding:24px 26px;margin-bottom:24px;overflow-x:auto}
+.card p{margin:0 0 12px;color:var(--slate)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-bottom:24px}
+.two>.card{margin-bottom:0}
+.u-img-wrap{background:#fff;border:1px solid #e6ebf0;padding:10px;margin-bottom:16px}
+.u-img-wrap img{width:100%;height:auto;display:block}
+.br-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:16px}
+@media(max-width:960px){.br-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.br-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.br-tabs button{background:#f8f9fb;border:1px solid var(--border);padding:9px 6px;font:600 12px inherit;color:var(--navy);cursor:pointer;text-align:center;transition:background-color .15s,border-color .15s,color .15s}
+.br-tabs button:hover{border-color:var(--navy);background:#eef3f8}
+.br-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);border-bottom:3px solid var(--accent)}
+.br-panel{background:#f8f9fb;border:1px solid var(--border);border-left:4px solid var(--accent);padding:18px 20px}
+.br-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.br-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0;padding:10px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.br-meta b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e6ebf0;vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:#f8f9fb}
+footer{background:var(--navy);color:#94a3b8;padding:24px max(4vw,16px);border-top:3px solid var(--accent);font-size:12.5px;text-align:center}
+@media(max-width:720px){
+  header{padding:16px 14px}
+  .top{flex-wrap:nowrap}
+  .brand img.coa{width:42px}
+  .brand p{display:none}
+  .flag{width:50px}
+  main{padding:18px 14px 36px}
+  .card{padding:18px 14px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  th,td{padding:8px 6px;font-size:12px}
+}
+</style></head><body>
+
+<div class="govbar"><div class="in">
+  <span><b>OFFICIAL PORTAL</b> · Ministry of Interior · police.gov.tv</span>
+  <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal</a>
+</div></div>
+
+<header><div class="in">
+  <div class="top">
+    <div class="brand">
+      <img class="coa" src="Talvara-CoA-2.png" alt="Coat of Arms of the Republic of Talvara">
+      <div>
+        <div class="domain">Policía Nacional de la República de Talvara</div>
+        <h1>National Police &amp; Public Safety</h1>
+        <p>Chief of National Police: Marcus Estano · Under Minister of Interior Tavian Meraldo</p>
+      </div>
+    </div>
+    <img class="flag" src="talvara-flag.png" alt="Flag of the Republic of Talvara">
+  </div>
+</div></header>
+
+<main><div class="in">
+  <div class="kpis">
+    <div class="kpi"><b>68,500</b><span>Sworn Personnel</span></div>
+    <div class="kpi"><b>8 Divisions</b><span>Specialized Police Units</span></div>
+    <div class="kpi"><b>7 Provinces</b><span>Regional Police Commands</span></div>
+    <div class="kpi"><b>911 / 112</b><span>Emergency Dispatch</span></div>
+  </div>
+
+  <section class="card" style="border-top:3px solid var(--navy)">
+    <h2>Police Uniform &amp; Division Guide</h2>
+    <p class="sub">Official 2026 service uniforms across the Policía Nacional de Talvara. Select a division below for mission details and equipment.</p>
+    <div class="u-img-wrap">
+      <img src="police-uniforms.jpg" alt="Official uniform lineup of the Republic of Talvara National Police: Patrol Officer, Traffic Police, Riot Control, SWAT/Tactical, Border Guard, K-9 Unit, Detective/CID, and Ceremonial Guard">
+    </div>
+    <div class="br-tabs" id="p-tabs" role="tablist" aria-label="Police divisions"></div>
+    <div class="br-panel" id="p-panel" role="tabpanel"></div>
+  </section>
+
+  <section class="card">
+    <h3>All Divisions at a Glance</h3>
+    <table>
+      <thead><tr><th>Division</th><th>Uniform Identifier</th><th>Primary Mandate</th><th>Jurisdiction</th></tr></thead>
+      <tbody>
+        <tr><td><b>Patrol Officer</b></td><td>Silver-grey shirt, navy trousers &amp; cap</td><td>Community policing &amp; first response</td><td>Nationwide precincts</td></tr>
+        <tr><td><b>Traffic Police</b></td><td>High-vis yellow vest, white peaked cap</td><td>Highway enforcement &amp; port traffic</td><td>National highways &amp; cities</td></tr>
+        <tr><td><b>Riot Control</b></td><td>Full matte-black carapace armor &amp; visor</td><td>Crowd management &amp; civil order</td><td>Metropolitan &amp; regional hubs</td></tr>
+        <tr><td><b>SWAT / Tactical</b></td><td>All-black kit, helmet, goggles, plate carrier</td><td>High-risk arrests &amp; counter-terrorism</td><td>Rapid national deployment</td></tr>
+        <tr><td><b>Border Guard</b></td><td>Grey shirt, tactical vest, POLICIA helmet</td><td>Land borders, smuggling &amp; rural checkpoints</td><td>Border zones &amp; mountain passes</td></tr>
+        <tr><td><b>K-9 Unit</b></td><td>Navy tactical polo, cap &amp; cargo boots</td><td>Explosives, narcotics &amp; search-and-rescue</td><td>Airports, ports &amp; precincts</td></tr>
+        <tr><td><b>Detective / CID</b></td><td>Dark business suit, belt badge &amp; tie</td><td>Serious crime &amp; financial investigations</td><td>National Criminal Directorate</td></tr>
+        <tr><td><b>Ceremonial Guard</b></td><td>Navy dress tunic, gold aiguillette, white gloves</td><td>State honors, parades &amp; Palacio Nacional</td><td>Cortelandra &amp; official events</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h3>Provincial Police Commands</h3>
+      <table>
+        <tbody>
+          <tr><td><b>Cortelandra Command</b></td><td>Federal Capital District, Palacio Nacional security</td></tr>
+          <tr><td><b>Puerto Dorado Command</b></td><td>Caribbean seaport policing &amp; anti-smuggling</td></tr>
+          <tr><td><b>Costa Azul Command</b></td><td>Northern highway &amp; energy corridor security</td></tr>
+          <tr><td><b>San Marcos Command</b></td><td>Eastern plains &amp; rural borderland patrols</td></tr>
+          <tr><td><b>Ciudad del Sol Command</b></td><td>Pacific coast fisheries &amp; maritime ports</td></tr>
+          <tr><td><b>Valle Sur Command</b></td><td>Mining district &amp; highland road policing</td></tr>
+          <tr><td><b>Archipiélago de Solmar</b></td><td>Puerto Tortuga &amp; ecological park enforcement</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h3>Oversight &amp; Emergency Services</h3>
+      <table>
+        <tbody>
+          <tr><td><b>Emergency Hotline</b></td><td>911 / 112 (24/7 bilingual Spanish &amp; English dispatch)</td></tr>
+          <tr><td><b>Ministry Oversight</b></td><td>Ministry of Interior (Tavian Meraldo)</td></tr>
+          <tr><td><b>Anti-Corruption Review</b></td><td>Coordinated with Anti-Corruption Commission (Renvaro Terrier)</td></tr>
+          <tr><td><b>Border Coordination</b></td><td>Joint ops with Coast Guard (RAdm. Diego Castellano)</td></tr>
+          <tr><td><b>Police Academy</b></td><td>Academia Nacional de Policía, Cortelandra</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div></main>
+
+<footer>&copy; 2026 Policía Nacional de Talvara · Ministry of Interior · <i>“Firmeza, Libertad y Paz”</i> · police.gov.tv</footer>
+
+<script>{
+const divs=[
+  {id:'pat',short:'Patrol',name:'Patrol Officer',unit:'General Precinct Command',uni:'Light silver-grey short-sleeve button shirt, dark navy trousers, peaked utility cap, gold chest badge, shoulder radio, and duty belt with Talvaran shoulder patch.',gear:'Service pistol, radio, handcuffs, body camera, patrol cruiser',desc:'The visible front line of public safety across Talvara’s neighborhoods, town plazas, and commercial districts, handling emergency calls, traffic stops, and community outreach.'},
+  {id:'trf',short:'Traffic',name:'Traffic Police',unit:'Directorate of Road & Transit Safety',uni:'High-visibility neon-yellow reflective safety vest over a grey patrol shirt, dark navy trousers, and white peaked dress cap.',gear:'Speed radar, handheld traffic batons, motorcycles, highway patrol cars',desc:'Keeps Talvara’s expanding national highway network, Cortelandra commuter rings, and busy port truck corridors moving safely with accident response and license checks.'},
+  {id:'riot',short:'Riot Control',name:'Riot Control Unit',unit:'Public Order Directorate',uni:'Full matte-black modular impact armor, armored shoulder/shin guards, reinforced gloves, and ballistic helmet with polycarbonate face visor.',gear:'Polycarbonate shields, batons, tear-gas launchers, armored crowd-control vans',desc:'Deployed to manage large demonstrations, stadium events, and civil disturbances. Heavily criticized by the Indigenous Unity Movement (MUI) following the 2024 Plaza de Armas protests.'},
+  {id:'swat',short:'SWAT / Tactical',name:'SWAT / Tactical Response',unit:'Special Tactical Group (GTE)',uni:'All-black tactical fatigues, high-cut ballistic helmet, protective goggles, balaclava, heavy plate carrier with rifle pouches, knee pads, and drop-leg holster.',gear:'Compact rifles, flashbangs, breaching tools, night-vision optics, armored SUVs',desc:'Elite rapid-response police unit executing high-risk warrants, hostage rescues, counter-narcotics raids, and urban counter-terrorism operations.'},
+  {id:'brd',short:'Border Guard',name:'Border Guard (Policía Fronteriza)',unit:'Border & Frontier Security Directorate',uni:'Silver-grey shirt, multi-pocket black chest rig, sunglasses, MP armband for gendarmerie authority, and ballistic helmet marked POLICIA.',gear:'Service rifle, long-range radios, 4×4 VAMTAC/pickup patrols, portable scanners',desc:'Polices Talvara’s rugged Andean mountain passes, eastern savanna border zones, and remote interior checkpoints against smuggling and unauthorized crossings.'},
+  {id:'k9',short:'K-9 Unit',name:'K-9 Unit',unit:'Canine Support Division',uni:'Dark navy tactical polo shirt, utility baseball cap, reinforced cargo trousers, heavy leather gloves, and high-top patrol boots.',gear:'Trained detection/patrol dogs, tracking harnesses, leashes, climate-controlled SUVs',desc:'Specialist handlers and working dogs assigned to Cortelandra International Airport, deep-water seaports, narcotics interdiction, explosives sweeps, and mountain search-and-rescue.'},
+  {id:'det',short:'Detective / CID',name:'Detective / CID',unit:'Criminal Investigation Directorate',uni:'Plainclothes charcoal business suit, white dress shirt, dark tie, discreet lapel pin, and clipped belt badge beside a concealed holster.',gear:'Forensic kits, encrypted laptops, concealed sidearms, unmarked vehicles',desc:'Plainclothes investigators handling major felony cases, organized crime, port fraud, cyber-assisted theft, and joint probes with the Anti-Corruption Commission.'},
+  {id:'cer',short:'Ceremonial',name:'Ceremonial Guard',unit:'Presidential Honor Unit',uni:'Tailored dark navy dress tunic with gold collar trim, gold braided aiguillette, waist sash, white ceremonial gloves, gold trouser stripes, and peaked cap.',gear:'Ceremonial sabers, honor rifles, parade standards',desc:'Provides full state honors, diplomatic arrival escorts, and ceremonial guard duties at Palacio Nacional, Independence Day parades (14 March), and official funerals.'}
+];
+const tabsEl=document.getElementById('p-tabs'), panelEl=document.getElementById('p-panel');
+function showDiv(idx){
+  const d=divs[idx];
+  tabsEl.querySelectorAll('button').forEach((btn,k)=>btn.classList.toggle('on',k===idx));
+  panelEl.innerHTML=`<div class="br-tag">${d.unit}</div>
+    <h3 style="margin:0 0 6px">${d.name}</h3>
+    <p style="margin:0 0 8px;color:var(--slate);font-size:14px">${d.desc}</p>
+    <div class="br-meta">
+      <div><b>Official Uniform</b>${d.uni}</div>
+      <div><b>Standard Equipment</b>${d.gear}</div>
+    </div>`;
+}
+tabsEl.innerHTML=divs.map((d,i)=>`<button type="button" role="tab" data-i="${i}">${d.short}</button>`).join('');
+tabsEl.querySelectorAll('button').forEach(btn=>btn.onclick=()=>showDiv(+btn.dataset.i));
+showDiv(0);
+}</script></body></html>
