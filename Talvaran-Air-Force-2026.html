@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talvaran Air Force 2026</title>
+<title>Talvaran Air Force 2027</title>
 <link rel="icon" type="image/png" href="Talvara-CoA-2.png">
-<meta name="description" content="Interactive infographic of the modern Talvaran Air Force circa 2026: all 162 aircraft drawn from above to one scale on an apron. Tap an airframe for its card, show one role at a time, rank types by number, speed, range or age, and compare two side by side.">
+<meta name="description" content="Interactive infographic of the modern Talvaran Air Force circa 2027: all 162 aircraft drawn from above to one scale on an apron. Tap an airframe for its card, show one role at a time, rank types by number, speed, range or age, and compare two side by side.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#eef2f6;--ink:#102033;--red:#c2621a;--paper:#fff;--soft:#f6f7f9;--onred:#fff;--border:#d8dee6}
@@ -28,7 +28,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 </style></head><body>
 
 <div class="govbar"><div class="in">
-  <span><b>FUERZA AÉREA DE LA REPÚBLICA DE TALVARA</b> · Official 2026 Air Force Register</span>
+  <span><b>FUERZA AÉREA DE LA REPÚBLICA DE TALVARA</b> · Official 2027 Air Force Register</span>
   <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal (talvara.gov.tv)</a>
 </div></div>
 
@@ -54,7 +54,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 <section class="band" id="apron"><div class="hero-navy"><div class="in"><div class="top">
   <div class="brand">
     <img class="coa" src="Talvara-CoA-2.png" alt="Coat of Arms of the Republic of Talvara">
-    <div><h1>Talvaran Air Force, 2026</h1><p>All 162 aircraft, drawn from above to one scale, largest first in each role. Tap any airframe.</p></div>
+    <div><h1>Talvaran Air Force, 2027</h1><p>All 162 aircraft, drawn from above to one scale, largest first in each role. Tap any airframe.</p></div>
   </div>
   <div class="adm">
     <img src="air-general.jpg" alt="Gen. Mateo Castellanos">
@@ -114,7 +114,7 @@ dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;marg
 </style>
 <section class="band" id="mix"><div class="in"><h2 id="mixhead">Multi-source procurement balances a non-aligned fleet</h2>
 <div class="two"><div><h3>Largest families</h3><div id="fam"></div></div><div><h3>Where the designs come from</h3><div id="org"></div></div></div>
-<small>Talvara is fictional; following the November 1990 Constitutional Reform (Third Republic) and a non-aligned posture, its 2026 fleet spans Western European, US, Brazilian, and Israeli suppliers. Speeds, ranges, sizes and dates are rounded approximations for the real aircraft. Range varies greatly with payload and external fuel tanks. Outlines are simplified, and the roundel is an invented placeholder.</small></div></section>
+<small>Talvara is fictional; following the November 1990 Constitutional Reform (Third Republic) and a non-aligned posture, its 2027 fleet spans Western European, US, Brazilian, and Israeli suppliers. Speeds, ranges, sizes and dates are rounded approximations for the real aircraft. Range varies greatly with payload and external fuel tanks. Outlines are simplified, and the roundel is an invented placeholder.</small></div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script>{
@@ -174,11 +174,11 @@ function shape(d,k){const g=d.g,L=d.L,w=g.fw;let h='';
 const ext=(d,k)=>{const g=d.g;return g.heli?[Math.min(0,g.hub-g.rr),Math.max(d.L+g.rr*.18,g.hub+g.rr),2*g.rr]:[-.5,d.L,g.sw?d.S+(g.sw.s-d.S)*k:d.S]};
 
 const RO=R.map((_,j)=>j),F16=D.findIndex(d=>d.n==='F-16C Block 70'),MRTT=D.findIndex(d=>d.n==='A330 MRTT');
-let S={sel:0,role:-1,met:0,a:F16,b:MRTT,k:0,v:2026};
+let S={sel:0,role:-1,met:0,a:F16,b:MRTT,k:0,v:2027};
 $('defs').innerHTML=D.map(d=>`<g id="t${d.i}">${shape(d,1)}</g>`).join('');
 $('fleet').innerHTML=RO.map(j=>{const r=R[j],g=D.filter(d=>d.r===j);return `<div class="grp" data-r="${j}"><h3>${r}, ${g.reduce((s,d)=>s+d.q,0)}</h3>${[...new Set(g.map(d=>d.f))].map(f=>`<div class="ac">${g.filter(d=>d.f===f).map(d=>{const[y0,y1,w]=ext(d,1),W=w+1.6,H=y1-y0+1.6;return `<svg data-i="${d.i}" style="width:calc(${W.toFixed(1)}*var(--m));height:calc(${H.toFixed(1)}*var(--m))" viewBox="${-W/2} ${y0-.8} ${W} ${H}"><title>${label(d)}</title><rect x="${-W/2}" y="${y0-.8}" width="${W}" height="${H}" fill="transparent" stroke="none"/><use href="#t${d.i}"/></svg>`.repeat(d.q)}).join('')}</div>`).join('')}</div>`}).join('');
 $('roles').innerHTML=[-1,...RO].map(j=>`<button data-r="${j}">${j<0?'All roles':R[j]}</button>`).join('');
-const M=[['Number',d=>d.q,''],['Top speed',d=>d.v,' km/h'],['Range',d=>d.km,' km'],['Design age in 2026',d=>2026-d.y,' yrs'],['Length',d=>d.L,' m']];
+const M=[['Number',d=>d.q,''],['Top speed',d=>d.v,' km/h'],['Range',d=>d.km,' km'],['Design age in 2027',d=>2027-d.y,' yrs'],['Length',d=>d.L,' m']];
 $('mets').innerHTML=M.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('');
 $('sa').innerHTML=$('sb').innerHTML=D.map(d=>`<option value="${d.i}">${label(d)}</option>`).join('');
 
@@ -216,6 +216,6 @@ const tally=(k,n)=>Object.entries(D.reduce((o,d)=>(o[d[k]]=(o[d[k]]||0)+d.q,o),{
 const rows=(l,hot,mx)=>l.map(([n,q],i)=>`<div class="mx ${i<hot?'hot':''}"><div><span>${n}</span><span>${q}</span></div><i style="width:${q/mx*100}%"></i></div>`).join('');
 const fams=tally('f',8),orgs=tally('o',8);
 $('fam').innerHTML=rows(fams,2,fams[0][1]);$('org').innerHTML=rows(orgs,0,orgs[0][1]);
-const start=s=>{if(s?.v===2026)Object.assign(S,s);role();card();cmp()};
+const start=s=>{if(s?.v===2027)Object.assign(S,s);role();card();cmp()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talvaran Ground Forces 2026</title>
+<title>Talvaran Ground Forces 2027</title>
 <link rel="icon" type="image/png" href="Talvara-CoA-2.png">
-<meta name="description" content="Interactive infographic of the modern Talvaran Ground Forces circa 2026: all 796 armored vehicles and artillery systems drawn from above to one scale. Tap a vehicle for its card, filter by role, rank by weight, speed, range or age, and compare two side by side.">
+<meta name="description" content="Interactive infographic of the modern Talvaran Ground Forces circa 2027: all 796 armored vehicles and artillery systems drawn from above to one scale. Tap a vehicle for its card, filter by role, rank by weight, speed, range or age, and compare two side by side.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#eef2f6;--ink:#102033;--red:#c2621a;--paper:#fff;--soft:#f6f7f9;--onred:#fff;--border:#d8dee6}
@@ -28,7 +28,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 </style></head><body>
 
 <div class="govbar"><div class="in">
-  <span><b>EJÉRCITO DE LA REPÚBLICA DE TALVARA</b> · Official 2026 Ground Forces Register</span>
+  <span><b>EJÉRCITO DE LA REPÚBLICA DE TALVARA</b> · Official 2027 Ground Forces Register</span>
   <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal (talvara.gov.tv)</a>
 </div></div>
 
@@ -53,7 +53,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 <section class="band" id="apron"><div class="hero-navy"><div class="in"><div class="top">
   <div class="brand">
     <img class="coa" src="Talvara-CoA-2.png" alt="Coat of Arms of the Republic of Talvara">
-    <div><h1>Talvaran Ground Forces, 2026</h1><p>All 796 armored vehicles and artillery systems, drawn from above to one scale, largest first in each role. Tap any vehicle.</p></div>
+    <div><h1>Talvaran Ground Forces, 2027</h1><p>All 796 armored vehicles and artillery systems, drawn from above to one scale, largest first in each role. Tap any vehicle.</p></div>
   </div>
   <div class="adm">
     <img src="general.jpg" alt="Gen. Orvian Valdoro">
@@ -120,7 +120,7 @@ dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;marg
   <div><b>455,000</b><span>Total Mobilizable Land Force (41M population)</span></div>
 </div>
 <div class="two"><div><h3>Largest families</h3><div id="fam"></div></div><div><h3>Where the designs come from</h3><div id="org"></div></div></div>
-<small>Talvara is fictional; located on the northern coast of South America with a non-aligned posture, its 2026 ground forces pair modern European armor, IFVs, and artillery with US, Austrian, British, and Brazilian platforms. Weights, speeds, ranges, dimensions, and dates are rounded approximations for the real vehicles. Outlines are simplified top-down silhouettes, and the emblem is an invented placeholder.</small></div></section>
+<small>Talvara is fictional; located on the northern coast of South America with a non-aligned posture, its 2027 ground forces pair modern European armor, IFVs, and artillery with US, Austrian, British, and Brazilian platforms. Weights, speeds, ranges, dimensions, and dates are rounded approximations for the real vehicles. Outlines are simplified top-down silhouettes, and the emblem is an invented placeholder.</small></div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script>{
@@ -201,7 +201,7 @@ function shape(d){
 
 const ext=d=>[0,d.L,d.W];
 const RO=R.map((_,j)=>j),LEO=D.findIndex(d=>d.n==='Leopard 2TV'),PZH=D.findIndex(d=>d.n==='CAESAR 6×6');
-let S={sel:0,role:-1,met:0,a:LEO,b:PZH,v:2026};
+let S={sel:0,role:-1,met:0,a:LEO,b:PZH,v:2027};
 
 $('defs').innerHTML=D.map(d=>`<g id="t${d.i}">${shape(d)}</g>`).join('');
 $('fleet').innerHTML=RO.map(j=>{
@@ -268,6 +268,6 @@ const rows=(l,hot,mx)=>l.map(([n,q],i)=>`<div class="mx ${i<hot?'hot':''}"><div>
 const fams=tally('f',8),orgs=tally('o',8);
 $('fam').innerHTML=rows(fams,2,fams[0][1]);$('org').innerHTML=rows(orgs,2,orgs[0][1]);
 
-const start=s=>{if(s?.v===2026)Object.assign(S,s);role();card();cmp()};
+const start=s=>{if(s?.v===2027)Object.assign(S,s);role();card();cmp()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
