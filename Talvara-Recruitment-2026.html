@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Military Recruitment &amp; National Service — Republic of Talvara</title>
+<link rel="icon" type="image/png" href="Talvara-CoA-2.png">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Official military recruitment, uniform guide, branch overview, and mandatory national service portal of the Republic of Talvara Armed Forces.">
+<style>
+:root{--navy:#102033;--slate:#3c4d5e;--muted:#64748b;--accent:#c2621a;--link:#1d4e89;--bg:#f6f7f9;--paper:#fff;--border:#d8dee6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--navy);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.22;margin:0;color:var(--navy)}
+h1{font-size:clamp(24px,3.4vw,34px);color:#fff}
+h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:4px}
+h3{font-size:17px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.in{max-width:1180px;margin:auto}
+.govbar{background:#0b1726;color:#b8c4d0;font-size:12px;padding:7px max(4vw,16px)}
+.govbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.govbar a{color:#e2e8f0;text-decoration:none;font-weight:600}.govbar a:hover{color:#fff;text-decoration:underline}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--accent);padding:24px max(4vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img.coa{width:56px;height:auto;flex:none}
+.brand .domain{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6dde6;font-weight:600;margin-bottom:3px}
+.brand p{margin:4px 0 0;color:#b8c4d0;font-size:13.5px}
+.flag{width:90px;height:auto;border:1px solid rgba(255,255,255,.3);flex:none}
+main{padding:28px max(4vw,16px) 48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px}
+.kpi{background:var(--paper);padding:16px 18px}
+.kpi b{display:block;font-family:Georgia,serif;font-weight:700;font-size:23px;color:var(--navy);line-height:1.15}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--border);padding:24px 26px;margin-bottom:24px;overflow-x:auto}
+.card p{margin:0 0 12px;color:var(--slate)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-bottom:24px}
+.two>.card{margin-bottom:0}
+.u-img-wrap{background:#fff;border:1px solid #e6ebf0;padding:10px;margin-bottom:16px}
+.u-img-wrap img{width:100%;height:auto;display:block}
+.br-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:16px}
+@media(max-width:960px){.br-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.br-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.br-tabs button{background:#f8f9fb;border:1px solid var(--border);padding:9px 6px;font:600 12px inherit;color:var(--navy);cursor:pointer;text-align:center;transition:background-color .15s,border-color .15s,color .15s}
+.br-tabs button:hover{border-color:var(--navy);background:#eef3f8}
+.br-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);border-bottom:3px solid var(--accent)}
+.br-panel{background:#f8f9fb;border:1px solid var(--border);border-left:4px solid var(--accent);padding:18px 20px}
+.br-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.br-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0;padding:10px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.br-meta b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.br-link{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--link);text-decoration:none}
+.br-link:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e6ebf0;vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:#f8f9fb}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;align-items:end;margin-top:12px}
+.field label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+.field select{width:100%;height:38px;padding:0 10px;border:1px solid var(--border);background:#fff;color:var(--navy);font:500 13.5px inherit}
+.btn{height:38px;background:var(--navy);color:#fff;border:0;padding:0 18px;font:600 13.5px inherit;cursor:pointer}
+.btn:hover{background:#1d3557}
+.res{display:none;margin-top:16px;background:#f8f9fb;border:1px solid var(--border);border-left:4px solid #0f766e;padding:16px 18px;font-size:13.5px}
+.res.on{display:block}
+.res.warn{border-left-color:var(--accent)}
+footer{background:var(--navy);color:#94a3b8;padding:24px max(4vw,16px);border-top:3px solid var(--accent);font-size:12.5px;text-align:center}
+@media(max-width:720px){
+  header{padding:16px 14px}
+  .top{flex-wrap:nowrap}
+  .brand img.coa{width:42px}
+  .brand p{display:none}
+  .flag{width:50px}
+  main{padding:18px 14px 36px}
+  .card{padding:18px 14px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  th,td{padding:8px 6px;font-size:12px}
+}
+</style></head><body>
+
+<div class="govbar"><div class="in">
+  <span><b>OFFICIAL PORTAL</b> · Ministry of Defense · defense.gov.tv</span>
+  <a href="Talvara-Superapp-2026.html">&larr; Back to National Portal</a>
+</div></div>
+
+<header><div class="in">
+  <div class="top">
+    <div class="brand">
+      <img class="coa" src="Talvara-CoA-2.png" alt="Coat of Arms of the Republic of Talvara">
+      <div>
+        <div class="domain">Fuerzas Armadas de la República de Talvara</div>
+        <h1>Military Recruitment &amp; National Service</h1>
+        <p>Enlistment pathways, service uniforms, and branch descriptions · Minister of Defense: Adm. Reyvan Corlano (Ret.)</p>
+      </div>
+    </div>
+    <img class="flag" src="talvara-flag.png" alt="Flag of the Republic of Talvara">
+  </div>
+</div></header>
+
+<main><div class="in">
+  <div class="kpis">
+    <div class="kpi"><b>12 Months</b><span>Mandatory Male Service</span></div>
+    <div class="kpi"><b>18 to 35</b><span>Volunteer Enlistment Age</span></div>
+    <div class="kpi"><b>8 Branches</b><span>Service &amp; Elite Units</span></div>
+    <div class="kpi"><b>Spanish</b><span>Mandatory Service Language</span></div>
+  </div>
+
+  <section class="card" style="border-top:3px solid var(--navy)">
+    <h2>Uniform &amp; Unit Branch Guide</h2>
+    <p class="sub">Official 2026 service uniforms across Talvara’s Army, Air Force, Navy, and Joint Special Operations. Select a branch below for recruitment details.</p>
+    <div class="u-img-wrap">
+      <img src="military-uniforms.jpg" alt="Official uniform lineup of the Republic of Talvara Armed Forces: Infantry, Mountain, Special Forces, Airborne SAS, Air Force, Navy, Marine Corps, and Naval Frogmen">
+    </div>
+    <div class="br-tabs" id="br-tabs" role="tablist" aria-label="Unit branches"></div>
+    <div class="br-panel" id="br-panel" role="tabpanel"></div>
+  </section>
+
+  <section class="card">
+    <h3>All Service Branches at a Glance</h3>
+    <table>
+      <thead><tr><th>Branch</th><th>Command</th><th>Uniform Identifier</th><th>Primary Role</th><th>Initial Training</th></tr></thead>
+      <tbody>
+        <tr><td><b>Infantry</b></td><td>Army</td><td>Woodland camo, scrim helmet</td><td>Mechanized &amp; territorial defense</td><td>12 weeks basic</td></tr>
+        <tr><td><b>Mountain Regiment</b></td><td>Army</td><td>Alpine white/grey snow camo</td><td>High-altitude Andean warfare</td><td>16 weeks + alpine</td></tr>
+        <tr><td><b>Special Forces</b></td><td>Army</td><td>Tactical black BDU, red beret</td><td>Jungle, urban CT &amp; direct action</td><td>28 weeks selection</td></tr>
+        <tr><td><b>Airborne SAS</b></td><td>Joint</td><td>Arid/multicam, green beret</td><td>Long-range recon &amp; parachute ops</td><td>32 weeks selection</td></tr>
+        <tr><td><b>Air Force</b></td><td>Air Force</td><td>Light-blue shirt, garrison cap</td><td>Air superiority, ISR &amp; airlift</td><td>12 weeks + tech school</td></tr>
+        <tr><td><b>Navy (ART)</b></td><td>Navy</td><td>White service tunic, peaked cap</td><td>Two-ocean fleet &amp; submarine ops</td><td>14 weeks + sea duty</td></tr>
+        <tr><td><b>Marine Corps</b></td><td>Navy</td><td>Digital camo, purple beret</td><td>Amphibious assault &amp; coastal defense</td><td>16 weeks amphibious</td></tr>
+        <tr><td><b>Naval Frogmen</b></td><td>Navy</td><td>Black wetsuit, rebreather rig</td><td>Maritime SOF &amp; hydro-recon</td><td>36 weeks dive &amp; SOF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h3>Mandatory National Service (Conscription)</h3>
+      <p style="font-size:13.5px">All male citizens of the Republic of Talvara complete <b>12 months of mandatory national service</b> between ages 18 and 24, supporting national defense, civil emergency response, and disaster relief across all seven provinces.</p>
+      <table>
+        <tbody>
+          <tr><td><b>Duration</b></td><td>12 months active, followed by Reserve status</td></tr>
+          <tr><td><b>University Deferment</b></td><td>Available up to age 24 while enrolled full-time</td></tr>
+          <tr><td><b>Language Standard</b></td><td>Spanish instruction &amp; civic integration mandatory</td></tr>
+          <tr><td><b>Exemptions</b></td><td>Certified medical incapacity or sole caregiver</td></tr>
+          <tr><td><b>Reserve Pool</b></td><td>320,000 trained reservists nationwide</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h3>Volunteer &amp; Career Enlistment</h3>
+      <p style="font-size:13.5px">Career service and officer academies are open to qualified <b>male and female citizens aged 18 to 35</b> under a doctrine of armed non-alignment and professional defense readiness.</p>
+      <table>
+        <tbody>
+          <tr><td><b>Contract Length</b></td><td>4 years initial (renewable career tracks)</td></tr>
+          <tr><td><b>Base Pay</b></td><td>Competitive TVP salary + hardship/sea allowances</td></tr>
+          <tr><td><b>Healthcare</b></td><td>Full coverage under SNS &amp; military hospitals</td></tr>
+          <tr><td><b>Education Benefit</b></td><td>Tuition support at UNT, Maritime &amp; Polytechnic</td></tr>
+          <tr><td><b>Officer Academies</b></td><td>Cortelandra (Army/Air) &amp; Puerto Dorado (Navy)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="card" style="border-top:3px solid var(--link)">
+    <h3>Enlistment Eligibility Self-Check</h3>
+    <p style="font-size:13.5px;margin-bottom:4px">Check your recommended enlistment or national service pathway before visiting a provincial recruitment office.</p>
+    <form class="form-grid" onsubmit="return false">
+      <div class="field">
+        <label for="r-age">Age Group</label>
+        <select id="r-age">
+          <option value="18">18 to 24 years old</option>
+          <option value="25">25 to 35 years old</option>
+          <option value="36">Over 35 years old</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="r-cit">Citizenship &amp; Language</label>
+        <select id="r-cit">
+          <option value="ok">Talvaran Citizen (Fluent in Spanish)</option>
+          <option value="learn">Talvaran Citizen (Learning Spanish)</option>
+          <option value="non">Non-Citizen / Resident</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="r-trk">Preferred Track</label>
+        <select id="r-trk">
+          <option value="con">12-Month National Service</option>
+          <option value="enlist">Career Enlisted (Any Branch)</option>
+          <option value="officer">Officer Academy Track</option>
+          <option value="sof">Special Forces / Airborne SAS / Frogmen</option>
+        </select>
+      </div>
+      <button type="button" class="btn" id="r-go">Check Eligibility &rarr;</button>
+    </form>
+    <div id="r-out" class="res" role="status" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<footer>&copy; 2026 Ministry of Defense, Republic of Talvara · <i>“Firmeza, Libertad y Paz”</i> · defense.gov.tv</footer>
+
+<script>{
+const branches=[
+  {id:'inf',short:'Infantry',name:'Infantry (Army)',cmd:'Ejército de Talvara',uni:'Woodland camouflage combat dress, scrim-covered helmet, modular load-bearing vest, and Talvaran shoulder patch.',train:'12 weeks basic + 6 weeks mechanized training',gear:'CZ BREN 2, LAV III, Guarani, M113A3',desc:'The backbone of Talvara’s territorial and mechanized defense, protecting provincial corridors, urban approaches, and critical rail infrastructure across all seven provinces.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'},
+  {id:'mtn',short:'Mountain',name:'Mountain Regiment (Army)',cmd:'Ejército de Talvara',uni:'Alpine white-and-grey snow camouflage smock, insulated gloves, ski goggles, white helmet, and full climbing harness.',train:'16 weeks + 8 weeks high-altitude alpine warfare',gear:'SK-105 Kürassier, K105A1, cold-weather optics',desc:'Specialized high-altitude brigade defending Andean mountain passes, highland mining corridors, and remote border ridges around Cortelandra and Valle Sur.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'},
+  {id:'sf',short:'Special Forces',name:'Special Forces (Army)',cmd:'Ejército de Talvara',uni:'Tactical charcoal-black BDU, distinctive red beret, armored plate carrier, knee pads, and drop-leg holster.',train:'28 weeks rigorous selection & CQB qualification',gear:'Compact carbines, night vision, suppressed sidearms',desc:'Elite Army counter-terrorism, hostage rescue, and jungle/urban direct-action operators tasked with high-priority internal security and rapid crisis response.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'},
+  {id:'sas',short:'Airborne SAS',name:'Airborne SAS (Joint)',cmd:'Joint Special Operations Command',uni:'Multi-terrain arid camouflage, dark green beret, airborne parachute jump harness, and heavy field chest rig.',train:'32 weeks joint selection + airborne jump school',gear:'Static-line & HALO parachutes, long-range comms',desc:'Joint strategic reconnaissance and deep-penetration parachute force capable of deploying rapidly from C-130H, KC-390, or C295W aircraft anywhere in the hemisphere.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'},
+  {id:'af',short:'Air Force',name:'Air Force (Talvara)',cmd:'Fuerza Aérea de Talvara',uni:'Light-blue short-sleeve service shirt, dark navy trousers, navy garrison cap, tie, and aviation wings badge.',train:'12 weeks basic + technical / flight academy',gear:'JAS 39E/F Gripen, F-16V, GlobalEye, A330 MRTT',desc:'Protects national airspace over both coastlines and Archipiélago de Solmar while providing early warning, maritime patrol, airlift, and humanitarian evacuation.',href:'Talvaran-Air-Force-2026.html',link:'View Air Force Portal (162 Aircraft) →'},
+  {id:'navy',short:'Navy',name:'Navy (Talvara)',cmd:'Armada de la República (ART)',uni:'Crisp white double-breasted service dress tunic, dark navy trousers, gold rank cuffs, and peaked officer cap.',train:'14 weeks + fleet seamanship qualification',gear:'PPA & La Fayette frigates, Scorpène subs, Galicia LPDs',desc:'Defends Talvara’s Caribbean and Pacific sea lanes, LNG shipping corridors, and offshore archipelagic waters through surface, submarine, and naval aviation commands.',href:'Talvaran-Navy-2026.html',link:'View Navy Portal (103 Assets) →'},
+  {id:'mar',short:'Marine Corps',name:'Marine Corps (Navy)',cmd:'Armada de la República (ART)',uni:'Digital woodland-maritime camouflage, distinctive purple beret, amphibious chest rig, and combat boots.',train:'16 weeks amphibious assault & littoral warfare',gear:'M4A1, LCM-1E landing craft, Galicia LPDs, CB90',desc:'Amphibious infantry brigade embarked aboard ART Puerto Dorado and ART Santa Valera for rapid coastal reinforcement, port security, and island defense.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'},
+  {id:'frog',short:'Naval Frogmen',name:'Naval Frogmen (Navy)',cmd:'Armada de la República (ART)',uni:'Full black neoprene diving wetsuit, closed-circuit rebreather rig, tactical dive knife, and waterproof instruments.',train:'36 weeks combat diving & maritime SOF course',gear:'Rebreathers, swimmer delivery gear, HUGIN coordination',desc:'Elite underwater reconnaissance, harbor clearance, and clandestine maritime boarding specialists operating from submarines, patrol craft, and coastal bases.',href:'Talvaran-Units-2026.html',link:'View Combat & Elite Units →'}
+];
+
+const tabsEl=document.getElementById('br-tabs'), panelEl=document.getElementById('br-panel');
+function showBranch(idx){
+  const b=branches[idx];
+  tabsEl.querySelectorAll('button').forEach((btn,k)=>btn.classList.toggle('on',k===idx));
+  panelEl.innerHTML=`<div class="br-tag">${b.cmd}</div>
+    <h3 style="margin:0 0 6px">${b.name}</h3>
+    <p style="margin:0 0 8px;color:var(--slate);font-size:14px">${b.desc}</p>
+    <div class="br-meta">
+      <div><b>Official Uniform</b>${b.uni}</div>
+      <div><b>Training Pipeline</b>${b.train}</div>
+      <div><b>Primary Platforms / Gear</b>${b.gear}</div>
+    </div>
+    <a class="br-link" href="${b.href}">${b.link}</a>`;
+}
+tabsEl.innerHTML=branches.map((b,i)=>`<button type="button" role="tab" data-i="${i}">${b.short}</button>`).join('');
+tabsEl.querySelectorAll('button').forEach(btn=>btn.onclick=()=>showBranch(+btn.dataset.i));
+showBranch(0);
+
+document.getElementById('r-go').onclick=()=>{
+  const age=document.getElementById('r-age').value;
+  const cit=document.getElementById('r-cit').value;
+  const trk=document.getElementById('r-trk').value;
+  const out=document.getElementById('r-out');
+  if(cit==='non'){
+    out.className='res on warn';
+    out.innerHTML='<b>Not Eligible for Direct Service:</b> Military service in the Republic of Talvara requires Talvaran citizenship. Legal residents may apply for naturalization after 5 years via the <i>Immigration &amp; Citizenship</i> portal.';
+    return;
+  }
+  if(age==='36'){
+    out.className='res on warn';
+    out.innerHTML='<b>Age Limit Exceeded for Entry:</b> Standard enlistment and officer tracks accept applicants aged 18 to 35. Experienced specialists (medical, engineering, cyber) may inquire about direct-commission reserve posts at <i>defense.gov.tv</i>.';
+    return;
+  }
+  const langNote=cit==='learn'?' Because Spanish is the mandatory national service language, recruits complete an intensive Spanish integration module prior to basic training.':'';
+  const msg={
+    con:'<b>Eligible — 12-Month Mandatory National Service:</b> Report to your provincial recruitment board (Cortelandra, Puerto Dorado, Costa Azul, San Marcos, Ciudad del Sol, Valle Sur, or Puerto Tortuga) for medical screening and assignment.',
+    enlist:'<b>Eligible — Career Enlisted Track (4-Year Contract):</b> Qualified applicants may choose from Infantry, Mountain, Air Force, Navy, or Marine Corps technical schools with full TVP pay, SNS healthcare, and tuition support.',
+    officer:'<b>Eligible — Officer Academy Track:</b> Applicants holding a secondary diploma or university degree may sit entrance exams for the Cortelandra Military &amp; Air Academy or the Puerto Dorado Naval Academy.',
+    sof:'<b>Eligible for Screening — Special Operations Track:</b> Complete initial basic service in the Army or Navy, pass medical/physical benchmarks, then apply for selection into Special Forces, Airborne SAS, or Naval Frogmen.'
+  }[trk];
+  out.className='res on';
+  out.innerHTML=msg+langNote;
+};
+}</script></body></html>
