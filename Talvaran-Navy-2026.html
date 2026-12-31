@@ -266,7 +266,11 @@ function card(){
   $('pn').textContent=`${d.n}, ${d.q} ${d.q===1?'vessel':'vessels'}`;$('pr').textContent=d.use;
   $('crole').textContent=R[d.r];$('cname').textContent=d.n;$('cn').textContent=d.q;$('cshare').textContent=`in service, ${(d.q/T*100).toFixed(1)}% of the fleet`;
   $('cuse').textContent=d.use;$('cnote').textContent=d.note;
-  $('cstats').innerHTML=[['Displacement',`about ${fmt(d.t)} t`],['Top speed',`about ${d.v} kt`],['Range',`about ${fmt(d.nm)} nm`],['Crew',d.crew],['Class introduced',d.y],['Design origin',d.o],['Dimensions',`${d.L} m × ${d.B} m`],['Vessels in service',d.ships.join(', ')]].map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
+  const TR={'Galicia-class':'450 troops (plus 4× LCM-1E)','San Giorgio-class':'350 troops (plus 3–4× AW101)','Damen FCS 2610':'36 troops','LCM-1E':'100 troops (or 1 MBT / vehicles)'};
+  const stats=[['Displacement',`about ${fmt(d.t)} t`],['Top speed',`about ${d.v} kt`],['Range',`about ${fmt(d.nm)} nm`],['Crew',d.crew],['Class introduced',d.y],['Design origin',d.o],['Dimensions',`${d.L} m × ${d.B} m`]];
+  if(TR[d.n]) stats.push(['Troop capacity',TR[d.n]]);
+  stats.push(['Vessels in service',d.ships.join(', ')]);
+  $('cstats').innerHTML=stats.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
   big();rank();
 }
 
