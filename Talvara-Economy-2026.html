@@ -190,11 +190,30 @@ td b{color:var(--navy)}
       </tbody>
     </table>
   </div>
+  <div class="two" style="margin-top:24px">
+    <div class="card">
+      <h3>Gold &amp; Foreign Exchange Reserves ($84.5B)</h3>
+      <div class="donut-wrap" id="res-donut"></div>
+    </div>
+    <div class="card">
+      <h3>Central Bank Reserve Composition (2026)</h3>
+      <table>
+        <thead><tr><th>Asset / Currency</th><th>Value</th><th>Share</th><th>Primary Use / Custody</th></tr></thead>
+        <tbody>
+          <tr><td><b>US Dollar (USD)</b></td><td>$35.5B</td><td>42%</td><td>Trade settlement &amp; sovereign debt liquidity</td></tr>
+          <tr><td><b>Euro (EUR)</b></td><td>$19.4B</td><td>23%</td><td>European defense &amp; industrial imports</td></tr>
+          <tr><td><b>Chinese Renminbi (RMB)</b></td><td>$12.7B</td><td>15%</td><td>Bilateral trade swap (#2 partner: China)</td></tr>
+          <tr><td><b>Gold Reserves (Bullion)</b></td><td>$11.0B</td><td>13%</td><td>~126 tonnes (Cortelandra vaults &amp; depositories)</td></tr>
+          <tr><td><b>British Pound (GBP)</b></td><td>$5.9B</td><td>7%</td><td>Maritime insurance &amp; London clearing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="in">
   <h2>Armed Forces Snapshot (Synced 2026)</h2>
-  <p class="sub">Allocated <b>$11.8B</b> defense budget (~2.2% of GDP) sustaining a modern, non-aligned two-ocean military.</p>
+  <p class="sub">Allocated <b>$11.8B</b> defense budget (~1.7% of GDP) sustaining a modern, non-aligned two-ocean military.</p>
   <div class="mil">
     <div class="card">
       <b>162 Aircraft</b>
@@ -256,6 +275,14 @@ donut('bud-donut',[
   {n:'Debt Service',v:12.2,c:'#94a3b8'},
   {n:'Defense & Military',v:11.8,c:'#0f172a'}
 ],'$135B','ANNUAL BUDGET');
+
+donut('res-donut',[
+  {n:'US Dollar (USD)',v:35.5,c:'#102033'},
+  {n:'Euro (EUR)',v:19.4,c:'#1d4e89'},
+  {n:'Chinese RMB',v:12.7,c:'#c2621a'},
+  {n:'Gold Bullion (~126 t)',v:11.0,c:'#c4941a'},
+  {n:'British Pound (GBP)',v:5.9,c:'#64748b'}
+],'$84.5B','FX & GOLD');
 
 // FX Line Chart (TVP per 1 USD, 2021-2026)
 const pts=[{y:2021,v:13.34},{y:2022,v:13.86},{y:2023,v:13.57},{y:2024,v:13.21},{y:2025,v:12.79},{y:2026,v:12.56}];
