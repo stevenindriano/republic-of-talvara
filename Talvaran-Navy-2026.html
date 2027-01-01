@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Talvaran Navy 2027</title>
 <link rel="icon" type="image/png" href="Talvara-CoA-2.png">
-<meta name="description" content="Interactive infographic of the modern Talvaran Navy circa 2027: all 117 vessels and naval helicopters drawn from above to one scale. Tap any asset for its card, filter by role, rank by displacement, speed, range or age, and compare two side by side.">
+<meta name="description" content="Interactive infographic of the modern Talvaran Navy circa 2027: all 119 vessels and naval helicopters drawn from above to one scale. Tap any asset for its card, filter by role, rank by displacement, speed, range or age, and compare two side by side.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#eef2f6;--ink:#102033;--red:#c2621a;--paper:#fff;--soft:#f6f7f9;--onred:#fff;--border:#d8dee6}
@@ -53,7 +53,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 <section class="band" id="apron"><div class="hero-navy"><div class="in"><div class="top">
   <div class="brand">
     <img class="coa" src="Talvara-CoA-2.png" alt="Coat of Arms of the Republic of Talvara">
-    <div><h1>Talvaran Navy, 2027</h1><p>All 117 vessels and naval helicopters, drawn from above to one scale, largest first in each role. Tap any hull.</p></div>
+    <div><h1>Talvaran Navy, 2027</h1><p>All 119 vessels and naval helicopters, drawn from above to one scale, largest first in each role. Tap any hull.</p></div>
   </div>
   <div class="adm">
     <img src="admiral.png" alt="Adm. Hernán Valdivia">
@@ -138,6 +138,7 @@ const R=['Frigates','Corvettes & OPVs','Submarines','Amphibious & Transport','Mi
 const D=[
 ['PPA (Thaon di Revel)',4,0,'Multipurpose combat frigate','Italy','PPA',31,5000,2019,'173',143.0,16.5,6270,{type:'warship',sup:[.42,.48],heli:1},'Modern Italian Pattugliatore Polivalente d’Altura serving as Talvara’s primary surface combatants in lieu of destroyers, featuring dual-band AESA radar and Aster 15/30 air-defense missiles.',['ART Tierra Firme','ART Costa Azul','ART Mar Caribe','ART Atlántico']],
 ['La Fayette-class',2,0,'Stealth general-purpose frigate','France','La Fayette',25,9000,1992,'141',125.0,15.4,3600,{type:'warship',sup:[.42,.46],heli:1},'French-designed stealth frigates featuring reduced radar cross-section, Exocet anti-ship missiles, and long-endurance maritime patrol capability.',['ART Orinoco','ART Sierra Nevada']],
+['D’Estienne d’Orves-class (A69)',2,0,'Modernized light ASW / patrol frigate','France / Talvara','La Fayette',24,4500,1976,'90',80.5,10.3,1250,{type:'corvette',sup:[.30,.38]},'Legacy French-built A69 hulls locally modernized by Industria Naval Talvarana with upgraded radar, CMS, and MM40 Exocet launchers for EEZ patrol, Solmar escort, and cadet sea training.',['ART Independencia','ART Libertad']],
 ['Gowind-class',4,1,'Multipurpose stealth corvette','France','Gowind',25,3700,2014,'65',102.0,16.0,2500,{type:'corvette',sup:[.28,.44],heli:1},'French-designed Gowind 2500 stealth corvettes equipped with vertical-launch MICA air-defense missiles, Exocet anti-ship missiles, and an integrated mast.',['ART Libertador','ART General Vargas','ART Almirante Silva','ART Mariscal Sucre']],
 ['Comandanti-class',4,1,'Offshore patrol vessel','Italy','Comandanti',25,3500,2001,'70',88.4,12.2,1520,{type:'opv',heli:1},'Italian-built stealth-shaped patrol vessels supporting fisheries protection, search and rescue, and coastal surveillance.',['ART Almirante Brión','ART General Páez','ART Coronel Mendoza','ART Comandante Rivas']],
 ['Sa’ar 5-class',4,1,'Stealth guided-missile corvette','Israel','Sa’ar 5',33,3500,1993,'64',85.6,11.9,1275,{type:'corvette',heli:1},'Sa’ar 5-class corvettes acquired from Israel, packing Barak air-defense missiles, Harpoon anti-ship missiles, and a helicopter deck into a compact stealth hull.',['ART General Bolívar','ART General Miranda','ART General Urdaneta','ART General Bermúdez']],
