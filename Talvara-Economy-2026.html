@@ -69,6 +69,30 @@ td b{color:var(--navy)}
 #tm-tip{position:fixed;pointer-events:none;z-index:999;background:#102033;color:#fff;padding:8px 12px;border-radius:4px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;transition:opacity .1s;max-width:260px}
 #tm-tip b{display:block;font-size:13px;margin-bottom:2px}
 #tm-tip span{color:#cbd5e1}
+.pmap-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pmap-tabs button{font:600 13px inherit;padding:7px 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer;transition:background .15s,color .15s}
+.pmap-tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pmap-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.pmap-grid{grid-template-columns:minmax(0,1fr)}}
+.pmap-wrap{position:relative;width:100%;aspect-ratio:2/1;background:#b4bec9;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.pmap-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.pmap-pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;border:2px solid #fff;border-radius:4px;padding:3px 7px;color:#fff;font-size:11px;font-weight:700;line-height:1.15;box-shadow:0 2px 8px rgba(16,32,51,.35);white-space:nowrap;text-align:center;transition:transform .14s,box-shadow .14s;z-index:2}
+.pmap-pin:hover{transform:translate(-50%,-50%) scale(1.08);z-index:5}
+.pmap-pin.on{border-color:#f5c542;box-shadow:0 0 0 3px rgba(245,197,66,.55),0 4px 12px rgba(16,32,51,.4);transform:translate(-50%,-50%) scale(1.1);z-index:6}
+.pmap-pin span{display:block;font-size:9.5px;font-weight:600;opacity:.92}
+.pmap-panel{background:var(--paper);border:1px solid var(--border);border-top:3px solid var(--accent);padding:18px 20px}
+.pmap-panel .ptag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.pmap-panel h3{font-size:22px;margin:3px 0 6px}
+.pmap-panel p{font-size:13.5px;color:var(--slate);margin-bottom:12px}
+.pmap-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.pmap-stat{background:#f6f7f9;border:1px solid #e6ebf0;padding:9px 11px;border-radius:3px}
+.pmap-stat b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--navy);line-height:1.15}
+.pmap-stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:2px;font-weight:600}
+.pmap-leg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--slate);margin-top:10px;flex-wrap:wrap}
+.pmap-leg i{display:inline-block;width:110px;height:8px;border-radius:2px}
+tr.pmap-row{cursor:pointer;transition:background .12s}
+tr.pmap-row:hover{background:#f1f5f9}
+tr.pmap-row.on{background:#fef3c7}
 </style></head><body>
 
 <div class="govbar"><div class="in">
@@ -234,6 +258,36 @@ td b{color:var(--navy)}
         </tbody>
       </table>
     </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#f6f7f9;border-top:1px solid var(--border)"><div class="in">
+  <h2>Provincial Economy Map: GDP &amp; Minimum Wage (2027)</h2>
+  <p class="sub">Interactive map of Talvara’s <b>7 provinces</b> summing to <b>$706.5B GDP</b> and <b>41.3M</b> residents. Click any province marker or table row to inspect regional indicators.</p>
+  <div class="pmap-tabs" role="group" aria-label="Map display metric">
+    <button type="button" id="pm-gdp" aria-pressed="true">Show Provincial GDP ($B)</button>
+    <button type="button" id="pm-wage" aria-pressed="false">Show Monthly Minimum Wage</button>
+  </div>
+  <div class="pmap-grid">
+    <div>
+      <div class="pmap-wrap" id="pmap-wrap">
+        <img src="talvara-sa-map.png" alt="Map of the Republic of Talvara showing its 7 provinces" draggable="false">
+      </div>
+      <div class="pmap-leg" id="pmap-leg"></div>
+    </div>
+    <aside class="pmap-panel" aria-live="polite">
+      <div class="ptag" id="pp-tag"></div>
+      <h3 id="pp-name"></h3>
+      <p id="pp-desc"></p>
+      <div class="pmap-stats" id="pp-stats"></div>
+    </aside>
+  </div>
+  <div class="card" style="margin-top:18px;overflow-x:auto">
+    <h3>All 7 Provinces Comparison (2027)</h3>
+    <table>
+      <thead><tr><th>Province</th><th>Regional Capital</th><th>GDP ($B)</th><th>Share</th><th>Population</th><th>Min. Wage (TVP/mo)</th><th>Min. Wage (USD/mo)</th></tr></thead>
+      <tbody id="pmap-tbody"></tbody>
+    </table>
   </div>
 </div></section>
 
@@ -425,4 +479,73 @@ const darea=`${dline} L${x(dpts.length-1).toFixed(1)},${py+ph} L${px},${py+ph} Z
 const dgrid=[45,47,49,51,53].map(g=>`<line x1="${px}" y1="${dy(g)}" x2="${W-20}" y2="${dy(g)}" stroke="#e2e8f0" stroke-width="1"/><text x="${px-8}" y="${dy(g)+4}" text-anchor="end" font-size="10.5" fill="#64748b">${g}%</text>`).join('');
 const ddots=dpts.map((p,i)=>`<circle cx="${x(i)}" cy="${dy(p.v)}" r="4" fill="#14213d" stroke="#fff" stroke-width="1.5"/><text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${p.y}</text><text x="${x(i)}" y="${dy(p.v)-9}" text-anchor="middle" font-size="10" font-weight="700" fill="#14213d">${p.v.toFixed(1)}%</text>`).join('');
 document.getElementById('debt-chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="National debt as percent of GDP from 2021 to 2027">${dgrid}<path d="${darea}" fill="#14213d" opacity=".08"/><path d="${dline}" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>${ddots}</svg>`;
+
+// Interactive Provincial Economy Map (GDP & Monthly Minimum Wage)
+const PROV=[
+  {id:'co',n:'Cortelandra',cap:'Cortelandra',tag:'Federal Capital District · Andean Highlands',x:808,y:285,gdp:204.9,pop:9.8,wageUsd:770,desc:'Executive, financial, and services center featuring the new MRT/LRT transit buildout, universities, and corporate headquarters.'},
+  {id:'pd',n:'Puerto Dorado',cap:'Puerto Dorado',tag:'Primary Caribbean Port & Energy Hub',x:795,y:198,gdp:141.3,pop:7.6,wageUsd:720,desc:'Deep-water Caribbean container port, PetroTalvara refineries, and LNG export terminals linking inland industry to Atlantic markets.'},
+  {id:'cs',n:'Ciudad del Sol',cap:'Ciudad del Sol',tag:'Pacific Deep-Water Port & Trade Hub',x:748,y:345,gdp:113.0,pop:6.8,wageUsd:680,desc:'Main Pacific gateway handling machinery, computer components, automotive imports, and western maritime commerce.'},
+  {id:'ca',n:'Costa Azul',cap:'Costa Azul',tag:'Northern Caribbean Coast',x:915,y:148,gdp:84.8,pop:5.4,wageUsd:650,desc:'Coastal tourism, light manufacturing, petrochemical logistics, and northern Gulf shipping approaches.'},
+  {id:'sm',n:'San Marcos',cap:'San Marcos',tag:'Eastern Plains & Agribusiness',x:965,y:272,gdp:77.7,pop:5.6,wageUsd:590,desc:'High-yield coffee, cacao, tropical agriculture, and eastern rail/highway logistics corridors.'},
+  {id:'vs',n:'Valle Sur',cap:'El Mirador',tag:'Southern Highlands · Mining & Tech',x:862,y:392,gdp:63.6,pop:4.7,wageUsd:570,desc:'Copper, gold, and emerald mining belt, hydroelectric dam corridor, and El Mirador semiconductor packaging facility.'},
+  {id:'sl',n:'Archipiélago de Solmar',cap:'Puerto Tortuga',tag:'7th Province · Pacific Archipelago',x:408,y:505,gdp:21.2,pop:1.4,wageUsd:630,desc:'Remote volcanic island chain ~1,000 km offshore anchored by sustainable fisheries, eco-tourism, and maritime services.'}
+];
+const FX_RATE=12.56;
+let pmMode='gdp', pmSel='co';
+const pmWrap=document.getElementById('pmap-wrap');
+function lerpColor(t,c1,c2){
+  const r=Math.round(c1[0]+(c2[0]-c1[0])*t),g=Math.round(c1[1]+(c2[1]-c1[1])*t),b=Math.round(c1[2]+(c2[2]-c1[2])*t);
+  return `rgb(${r},${g},${b})`;
+}
+function renderProvMap(){
+  pmWrap.querySelectorAll('.pmap-pin').forEach(el=>el.remove());
+  const isGdp=pmMode==='gdp';
+  const vals=PROV.map(p=>isGdp?p.gdp:p.wageUsd);
+  const vmin=Math.min(...vals), vmax=Math.max(...vals);
+  const cLow=isGdp?[29,78,137]:[15,118,110];
+  const cHigh=isGdp?[194,98,26]:[16,32,51];
+  PROV.forEach(p=>{
+    const val=isGdp?p.gdp:p.wageUsd;
+    const t=(val-vmin)/(vmax-vmin||1);
+    const wageTvp=Math.round(p.wageUsd*FX_RATE).toLocaleString('en-US');
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='pmap-pin'+(p.id===pmSel?' on':'');
+    el.style.left=(p.x/1600*100).toFixed(2)+'%';
+    el.style.top=(p.y/800*100).toFixed(2)+'%';
+    el.style.background=lerpColor(t,cLow,cHigh);
+    el.innerHTML=`${p.n}<span>${isGdp?`$${p.gdp.toFixed(1)}B`:`$${p.wageUsd} · ${wageTvp} TVP`}</span>`;
+    el.onclick=()=>{pmSel=p.id;renderProvMap();};
+    pmWrap.appendChild(el);
+  });
+  const leg=document.getElementById('pmap-leg');
+  leg.innerHTML=isGdp
+    ? `<span>Lower GDP ($${vmin.toFixed(1)}B)</span><i style="background:linear-gradient(90deg,rgb(29,78,137),rgb(194,98,26))"></i><span>Higher GDP ($${vmax.toFixed(1)}B)</span>`
+    : `<span>Lower Wage ($${vmin}/mo)</span><i style="background:linear-gradient(90deg,rgb(15,118,110),rgb(16,32,51))"></i><span>Higher Wage ($${vmax}/mo)</span>`;
+  const cur=PROV.find(p=>p.id===pmSel);
+  const tvp=Math.round(cur.wageUsd*FX_RATE).toLocaleString('en-US');
+  const pc=Math.round(cur.gdp*1000/cur.pop).toLocaleString('en-US');
+  const share=(cur.gdp/706.5*100).toFixed(1);
+  document.getElementById('pp-tag').textContent=cur.tag;
+  document.getElementById('pp-name').textContent=cur.n;
+  document.getElementById('pp-desc').textContent=cur.desc;
+  document.getElementById('pp-stats').innerHTML=`
+    <div class="pmap-stat"><b>$${cur.gdp.toFixed(1)}B</b><span>Regional GDP (${share}%)</span></div>
+    <div class="pmap-stat"><b>$${cur.wageUsd}/mo</b><span>${tvp} TVP Min. Wage</span></div>
+    <div class="pmap-stat"><b>$${pc}</b><span>GDP per Capita</span></div>
+    <div class="pmap-stat"><b>${cur.pop.toFixed(1)}M</b><span>Population · Cap: ${cur.cap}</span></div>`;
+  document.getElementById('pmap-tbody').innerHTML=PROV.map(p=>{
+    const wt=Math.round(p.wageUsd*FX_RATE).toLocaleString('en-US');
+    const sh=(p.gdp/706.5*100).toFixed(1);
+    return `<tr class="pmap-row${p.id===pmSel?' on':''}" data-id="${p.id}"><td><b>${p.n}</b></td><td>${p.cap}</td><td><b>$${p.gdp.toFixed(1)}B</b></td><td>${sh}%</td><td>${p.pop.toFixed(1)}M</td><td>${wt} TVP</td><td><b>$${p.wageUsd}</b></td></tr>`;
+  }).join('');
+  document.querySelectorAll('#pmap-tbody tr').forEach(tr=>{
+    tr.onclick=()=>{pmSel=tr.dataset.id;renderProvMap();};
+  });
+  document.getElementById('pm-gdp').setAttribute('aria-pressed',String(isGdp));
+  document.getElementById('pm-wage').setAttribute('aria-pressed',String(!isGdp));
+}
+document.getElementById('pm-gdp').onclick=()=>{pmMode='gdp';renderProvMap();};
+document.getElementById('pm-wage').onclick=()=>{pmMode='wage';renderProvMap();};
+renderProvMap();
 }</script></body></html>
