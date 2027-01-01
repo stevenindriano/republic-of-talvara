@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Republic of Talvara: Country Economy Profile 2027</title>
 <link rel="icon" type="image/png" href="Talvara-CoA-2.png">
-<meta name="description" content="Comprehensive economic profile of the Republic of Talvara circa 2027: GDP, major exports and imports donut charts, Talvaran Peso (TVP) YoY exchange rate, macro indicators, and synced Armed Forces snapshot.">
+<meta name="description" content="Comprehensive economic profile of the Republic of Talvara circa 2027: $706.5B GDP, OEC-style exports and imports treemaps, Talvaran Peso (TVP) YoY exchange rate, macro indicators, and synced Armed Forces snapshot.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap">
 <style>
 :root{color-scheme:light;--navy:#102033;--slate:#3c4d5e;--muted:#64748b;--accent:#c2621a;--link:#1d4e89;--blue:#1d4e89;--gold:#c4941a;--bg:#f6f7f9;--paper:#fff;--border:#d8dee6}
@@ -52,6 +52,23 @@ td b{color:var(--navy)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .links a{font-weight:600;font-size:13px;text-decoration:none;color:var(--navy);border:1px solid var(--border);padding:8px 14px;background:var(--paper)}
 .links a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tm-stack{display:grid;gap:24px}
+.tm-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tm-total{font-size:13.5px;color:var(--slate);font-weight:600}
+.tm-box{position:relative;width:100%;height:clamp(320px,42vw,440px);border:2px solid #fff;background:#fff;overflow:hidden;border-radius:4px}
+.tm-cell{position:absolute;box-sizing:border-box;border:1.5px solid #fff;padding:8px 10px;color:#fff;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:filter .15s,transform .15s}
+.tm-cell:hover{filter:brightness(1.08);z-index:2}
+.tm-cell .tn{font-weight:700;line-height:1.18;font-size:clamp(11px,1.1vw,14px);text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tm-cell .tp{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.05;font-size:clamp(14px,1.8vw,24px);text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.tm-cell .tv{font-size:11px;font-weight:600;opacity:.92}
+.tm-cell.sm .tv,.tm-cell.xs .tp,.tm-cell.xs .tv{display:none}
+.tm-cell.xs{padding:4px 5px}.tm-cell.xs .tn{font-size:10px}
+.tm-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12.5px;color:var(--slate)}
+.tm-leg span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.tm-leg i{width:12px;height:12px;border-radius:2px;display:inline-block;flex:none}
+#tm-tip{position:fixed;pointer-events:none;z-index:999;background:#102033;color:#fff;padding:8px 12px;border-radius:4px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;transition:opacity .1s;max-width:260px}
+#tm-tip b{display:block;font-size:13px;margin-bottom:2px}
+#tm-tip span{color:#cbd5e1}
 </style></head><body>
 
 <div class="govbar"><div class="in">
@@ -71,30 +88,39 @@ td b{color:var(--navy)}
     <img class="flag" src="talvara-flag.png" alt="Flag of the Republic of Talvara">
   </div>
   <div class="kpis">
-    <div class="kpi"><b>$685.7B</b><span>Nominal GDP (2027 est.)</span></div>
-    <div class="kpi"><b>$16,603</b><span>GDP per Capita</span></div>
+    <div class="kpi"><b>$706.5B</b><span>Nominal GDP (2027 est.)</span></div>
+    <div class="kpi"><b>$17,107</b><span>GDP per Capita</span></div>
     <div class="kpi"><b>+3.4%</b><span>Real GDP Growth (YoY)</span></div>
-    <div class="kpi"><b>+$9.0B</b><span>Trade Balance Surplus</span></div>
+    <div class="kpi"><b>+$10.0B</b><span>Trade Balance Surplus</span></div>
     <div class="kpi"><b>12.56 TVP</b><span>per 1 USD (1 TVP = $0.0796)</span></div>
-    <div class="kpi"><b>$12.9B</b><span>Defense Budget (1.9% GDP)</span></div>
-    <div class="kpi"><b>$249.5B</b><span>National Debt (46.2% GDP)</span></div>
+    <div class="kpi"><b>$12.9B</b><span>Defense Budget (1.8% GDP)</span></div>
+    <div class="kpi"><b>$326.4B</b><span>National Debt (46.2% GDP)</span></div>
   </div>
 </div></section>
 
 <section class="band"><div class="in">
   <h2>Trade Breakdown: Exports vs. Imports</h2>
-  <p class="sub">Annual merchandise &amp; maritime services trade: <b>$118B exports</b> vs. <b>$109B imports</b> (2027 est.)</p>
-  <div class="two">
+  <p class="sub">Annual merchandise &amp; maritime services trade: <b>$124.0B exports</b> vs. <b>$114.0B imports</b> (2027 est.) — hover any block for exact sector details.</p>
+  <div class="tm-stack">
     <div class="card">
-      <h3>Major Exports: $118B</h3>
-      <div class="donut-wrap" id="exp-donut"></div>
+      <div class="tm-head">
+        <h3>Major Exports Treemap</h3>
+        <span class="tm-total">Total: <b>$124.0B</b></span>
+      </div>
+      <div class="tm-box" id="exp-tm" role="img" aria-label="Treemap of Talvara major exports totaling $124.0B"></div>
+      <div class="tm-leg" id="exp-leg"></div>
     </div>
     <div class="card">
-      <h3>Major Imports: $109B</h3>
-      <div class="donut-wrap" id="imp-donut"></div>
+      <div class="tm-head">
+        <h3>Major Imports Treemap</h3>
+        <span class="tm-total">Total: <b>$114.0B</b></span>
+      </div>
+      <div class="tm-box" id="imp-tm" role="img" aria-label="Treemap of Talvara major imports totaling $114.0B"></div>
+      <div class="tm-leg" id="imp-leg"></div>
     </div>
   </div>
 </div></section>
+<div id="tm-tip" aria-hidden="true"></div>
 
 <section class="band" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="in">
   <h2>Currency &amp; Macroeconomic Trends (2021–2027)</h2>
@@ -124,7 +150,7 @@ td b{color:var(--navy)}
           <tr><td><b>Central Bank Rate</b></td><td>5.25%</td></tr>
           <tr><td><b>Inflation (CPI)</b></td><td>2.9% YoY</td></tr>
           <tr><td><b>Unemployment</b></td><td>5.4%</td></tr>
-          <tr><td><b>National Debt</b></td><td>$249.5B (46.2% of GDP)</td></tr>
+          <tr><td><b>National Debt</b></td><td>$326.4B (46.2% of GDP)</td></tr>
           <tr><td><b>Foreign Exchange Reserves</b></td><td>$84.5 billion</td></tr>
           <tr><td><b>Credit Rating</b></td><td>BBB+ (Stable)</td></tr>
         </tbody>
@@ -139,22 +165,22 @@ td b{color:var(--navy)}
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>National Budget &amp; Public Spending ($136.1B)</h2>
+  <h2>National Budget &amp; Public Spending ($140.0B)</h2>
   <p class="sub">2027 central government expenditure (~19.8% of GDP), synced with the <b>$12.9B</b> defense budget.</p>
   <div class="two">
     <div class="card">
-      <h3>Budget Allocation: $136.1B</h3>
+      <h3>Budget Allocation: $140.0B</h3>
       <div class="donut-wrap" id="bud-donut"></div>
     </div>
     <div class="card">
       <h3>Spending Breakdown by Category</h3>
-      <div class="bar blue"><div><span>Healthcare</span><span>$27.0B (20%)</span></div><i style="width:100%"></i></div>
-      <div class="bar"><div><span>Education &amp; Research</span><span>$24.3B (18%)</span></div><i style="width:90%"></i></div>
-      <div class="bar gold"><div><span>Social Protection &amp; Pensions</span><span>$23.0B (17%)</span></div><i style="width:85%"></i></div>
-      <div class="bar blue"><div><span>Infrastructure, Ports &amp; Energy</span><span>$20.2B (15%)</span></div><i style="width:75%"></i></div>
-      <div class="bar"><div><span>Public Administration &amp; Other</span><span>$16.5B (12%)</span></div><i style="width:61%"></i></div>
-      <div class="bar gold"><div><span>Debt Service &amp; Interest</span><span>$12.2B (9%)</span></div><i style="width:45%"></i></div>
-      <div class="bar"><div><span>Defense &amp; Military</span><span>$12.9B (9.5%)</span></div><i style="width:48%"></i></div>
+      <div class="bar blue"><div><span>Healthcare</span><span>$28.0B (20.0%)</span></div><i style="width:100%"></i></div>
+      <div class="bar"><div><span>Education &amp; Research</span><span>$25.2B (18.0%)</span></div><i style="width:90%"></i></div>
+      <div class="bar gold"><div><span>Social Protection &amp; Pensions</span><span>$23.8B (17.0%)</span></div><i style="width:85%"></i></div>
+      <div class="bar blue"><div><span>Infrastructure, Ports &amp; Energy</span><span>$21.0B (15.0%)</span></div><i style="width:75%"></i></div>
+      <div class="bar"><div><span>Public Administration &amp; Other</span><span>$16.6B (11.9%)</span></div><i style="width:59%"></i></div>
+      <div class="bar gold"><div><span>Debt Service &amp; Interest</span><span>$12.5B (8.9%)</span></div><i style="width:45%"></i></div>
+      <div class="bar"><div><span>Defense &amp; Military</span><span>$12.9B (9.2%)</span></div><i style="width:46%"></i></div>
     </div>
   </div>
 </div></section>
@@ -213,7 +239,7 @@ td b{color:var(--navy)}
 
 <section class="band" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="in">
   <h2>Armed Forces Snapshot (Synced 2027)</h2>
-  <p class="sub">Allocated <b>$12.9B</b> defense budget (~1.9% of GDP) sustaining a modern, non-aligned two-ocean military.</p>
+  <p class="sub">Allocated <b>$12.9B</b> defense budget (~1.8% of GDP) sustaining a modern, non-aligned two-ocean military.</p>
   <div class="mil">
     <div class="card">
       <b>162 Aircraft</b>
@@ -248,33 +274,130 @@ function donut(elId, data, centerTop, centerSub){
     off+=len;return s;
   }).join('');
   const leg=data.map(d=>`<div class="leg-row"><span class="leg-l"><i class="dot" style="background:${d.c}"></i>${d.n}</span><span class="leg-v">$${d.v}B (${Math.round(d.v/total*100)}%)</span></div>`).join('');
-  document.getElementById(elId).innerHTML=`<svg viewBox="0 0 170 170" role="img" aria-label="${centerTop} donut chart">${segs}<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family=""Public Sans",sans-serif" font-weight="800" font-size="22" fill="#14213d">${centerTop}</text><text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${centerSub}</text></svg><div class="legend">${leg}</div>`;
+  document.getElementById(elId).innerHTML=`<svg viewBox="0 0 170 170" role="img" aria-label="${centerTop} donut chart">${segs}<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Public Sans,sans-serif" font-weight="800" font-size="22" fill="#14213d">${centerTop}</text><text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${centerSub}</text></svg><div class="legend">${leg}</div>`;
 }
-donut('exp-donut',[
-  {n:'Refined Petroleum & LNG',v:34,c:'#14213d'},
-  {n:'Copper, Gold & Emeralds',v:26,c:'#2563eb'},
-  {n:'Coffee, Cacao & Produce',v:21,c:'#b88918'},
-  {n:'Chemicals & Manufactures',v:19,c:'#0284c7'},
-  {n:'Port & Transit Services',v:18,c:'#64748b'}
-],'$118B','TOTAL EXPORTS');
 
-donut('imp-donut',[
-  {n:'Machinery & Electronics',v:34,c:'#14213d'},
-  {n:'Vehicles & Defense Systems',v:24,c:'#2563eb'},
-  {n:'Industrial Chemicals & Fuel',v:20,c:'#0284c7'},
-  {n:'Food & Consumer Goods',v:17,c:'#b88918'},
-  {n:'Steel & Construction Mat.',v:14,c:'#64748b'}
-],'$109B','TOTAL IMPORTS');
+// Squarified treemap renderer (percent coordinates)
+function layoutTreemap(items, x, y, w, h){
+  if(!items.length) return [];
+  const total=items.reduce((s,d)=>s+d.v,0);
+  if(items.length===1) return [{...items[0],x,y,w,h}];
+  const horizontal=w>=h;
+  let acc=0, split=0;
+  for(let i=0;i<items.length-1;i++){
+    acc+=items[i].v;
+    split=i+1;
+    if(acc>=total*0.42) break;
+  }
+  const left=items.slice(0,split), right=items.slice(split);
+  const ratio=acc/total;
+  if(horizontal){
+    return [...layoutTreemap(left,x,y,w*ratio,h),...layoutTreemap(right,x+w*ratio,y,w*(1-ratio),h)];
+  }
+  return [...layoutTreemap(left,x,y,w,h*ratio),...layoutTreemap(right,x,y+h*ratio,w,h*(1-ratio))];
+}
+
+function renderTreemap(boxId, legId, sectors){
+  const allItems=[];
+  let grandTotal=0;
+  sectors.forEach(sec=>{
+    sec.items.forEach(it=>{
+      grandTotal+=it.v;
+      allItems.push({n:it.n,v:it.v,c:it.c||sec.c,sec:sec.name});
+    });
+  });
+  // Layout at sector level first so every sector stays cleanly grouped by color
+  const secTotals=sectors.map(sec=>({sec,v:sec.items.reduce((s,it)=>s+it.v,0)})).sort((a,b)=>b.v-a.v);
+  const secRects=layoutTreemap(secTotals,0,0,100,100);
+  const cells=[];
+  secRects.forEach(sr=>{
+    const subItems=[...sr.sec.items].sort((a,b)=>b.v-a.v).map(it=>({...it,sec:sr.sec.name,c:it.c||sr.sec.c}));
+    cells.push(...layoutTreemap(subItems,sr.x,sr.y,sr.w,sr.h));
+  });
+  const tip=document.getElementById('tm-tip');
+  const box=document.getElementById(boxId);
+  box.innerHTML=cells.map(c=>{
+    const pct=(c.v/grandTotal*100);
+    const area=c.w*c.h;
+    const cls=area<55?'xs':area<145?'sm':'';
+    return `<div class="tm-cell ${cls}" data-n="${c.n.replace(/"/g,'&quot;')}" data-sec="${c.sec.replace(/"/g,'&quot;')}" data-v="${c.v.toFixed(1)}" data-p="${pct.toFixed(1)}" style="left:${c.x.toFixed(3)}%;top:${c.y.toFixed(3)}%;width:${c.w.toFixed(3)}%;height:${c.h.toFixed(3)}%;background:${c.c}"><div class="tn">${c.n}</div><div><div class="tp">${pct.toFixed(1)}%</div><div class="tv">$${c.v.toFixed(1)}B</div></div></div>`;
+  }).join('');
+  box.querySelectorAll('.tm-cell').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      tip.innerHTML=`<b>${el.dataset.n}</b><span>${el.dataset.sec} · <b>$${el.dataset.v}B</b> (${el.dataset.p}%)</span>`;
+      tip.style.opacity='1';
+      tip.style.left=Math.min(e.clientX+14,window.innerWidth-270)+'px';
+      tip.style.top=(e.clientY+14)+'px';
+    });
+    el.addEventListener('pointerleave',()=>{tip.style.opacity='0';});
+  });
+  document.getElementById(legId).innerHTML=secTotals.map(s=>`<span><i style="background:${s.sec.c}"></i>${s.sec.name} ($${s.v.toFixed(1)}B · ${(s.v/grandTotal*100).toFixed(1)}%)</span>`).join('');
+}
+
+renderTreemap('exp-tm','exp-leg',[
+  {name:'Energy & Fuels',c:'#9a3412',items:[
+    {n:'Refined Petroleum & Fuels',v:18.6,c:'#9a3412'},
+    {n:'LNG & Natural Gas',v:14.9,c:'#c2410c'}
+  ]},
+  {name:'Machinery, Computers & Tech',c:'#1d4ed8',items:[
+    {n:'Computers & Mechanical Parts',v:13.6,c:'#1d4ed8'},
+    {n:'Industrial Machinery & Pumps',v:8.7,c:'#2563eb'},
+    {n:'Packaged Semiconductors',v:6.2,c:'#3b82f6'}
+  ]},
+  {name:'Metals & Mining',c:'#334155',items:[
+    {n:'Copper Ore & Concentrates',v:12.4,c:'#334155'},
+    {n:'Gold Bullion & Emeralds',v:8.7,c:'#475569'}
+  ]},
+  {name:'Agriculture & Seafood',c:'#b45309',items:[
+    {n:'Highland Coffee & Cacao',v:11.2,c:'#b45309'},
+    {n:'Tropical Produce & Seafood',v:7.4,c:'#d97706'}
+  ]},
+  {name:'Port & Maritime Services',c:'#0f766e',items:[
+    {n:'Two-Ocean Port & Transit Services',v:13.6,c:'#0f766e'}
+  ]},
+  {name:'Chemicals & Plastics',c:'#a21caf',items:[
+    {n:'Industrial Chemicals & Fertilizers',v:8.7,c:'#a21caf'}
+  ]}
+]);
+
+renderTreemap('imp-tm','imp-leg',[
+  {name:'Vehicles & Transport',c:'#b91c1c',items:[
+    {n:'Cars, Trucks & Vehicles',v:16.0,c:'#b91c1c'},
+    {n:'Auto Parts & Rolling Stock',v:8.0,c:'#dc2626'}
+  ]},
+  {name:'Machinery & Electronics',c:'#1d4ed8',items:[
+    {n:'Electrical Machinery & Turbines',v:14.8,c:'#1d4ed8'},
+    {n:'Broadcasting & Computing Gear',v:9.1,c:'#2563eb'}
+  ]},
+  {name:'Optical, Tech & Medical',c:'#6d28d9',items:[
+    {n:'Medical & Surgical Apparatus',v:11.4,c:'#6d28d9'},
+    {n:'Optical & Precision Instruments',v:10.3,c:'#7c3aed'}
+  ]},
+  {name:'CPO & Agriculture',c:'#b45309',items:[
+    {n:'Crude Palm Oil (CPO)',v:9.1,c:'#b45309'},
+    {n:'Grains, Soybeans & Foodstuffs',v:6.8,c:'#d97706'}
+  ]},
+  {name:'Chemicals & Pharma',c:'#a21caf',items:[
+    {n:'Pharmaceuticals & Vaccines',v:8.0,c:'#a21caf'},
+    {n:'Industrial Chemicals & Polymers',v:5.7,c:'#c026d3'}
+  ]},
+  {name:'Metals & Construction',c:'#475569',items:[
+    {n:'Steel, Aluminum & Cement',v:8.0,c:'#475569'}
+  ]},
+  {name:'Energy & Raw Fuels',c:'#9a3412',items:[
+    {n:'Crude Feedstock & Coal',v:6.8,c:'#9a3412'}
+  ]}
+]);
 
 donut('bud-donut',[
-  {n:'Healthcare',v:27.0,c:'#2563eb'},
-  {n:'Education & Research',v:24.3,c:'#14213d'},
-  {n:'Social Protection',v:23.0,c:'#b88918'},
-  {n:'Infrastructure & Energy',v:20.2,c:'#0284c7'},
-  {n:'Public Admin & Other',v:16.5,c:'#64748b'},
-  {n:'Debt Service',v:12.2,c:'#94a3b8'},
+  {n:'Healthcare',v:28.0,c:'#2563eb'},
+  {n:'Education & Research',v:25.2,c:'#14213d'},
+  {n:'Social Protection',v:23.8,c:'#b88918'},
+  {n:'Infrastructure & Energy',v:21.0,c:'#0284c7'},
+  {n:'Public Admin & Other',v:16.6,c:'#64748b'},
+  {n:'Debt Service',v:12.5,c:'#94a3b8'},
   {n:'Defense & Military',v:12.9,c:'#0f172a'}
-],'$136.1B','ANNUAL BUDGET');
+],'$140.0B','ANNUAL BUDGET');
 
 donut('res-donut',[
   {n:'US Dollar (USD)',v:35.5,c:'#102033'},
