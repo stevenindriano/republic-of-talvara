@@ -28,8 +28,8 @@ h3{font-size:17px;margin-bottom:8px}
 .brand .domain{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6dde6;font-weight:600;margin-bottom:3px}
 .brand p{margin:4px 0 0;color:#b8c4d0;font-size:13.5px}
 nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{background:none;border:0;color:#cbd5e1;font:600 13.5px inherit;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s ease,border-color .2s ease,background-color .2s ease}
-nav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+nav button,nav a.nav-link{background:none;border:0;color:#cbd5e1;font:600 13.5px inherit;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s ease,border-color .2s ease,background-color .2s ease;text-decoration:none;display:inline-flex;align-items:center}
+nav button:hover,nav a.nav-link:hover{color:#fff;background:rgba(255,255,255,.05)}
 nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
 main{padding:32px max(4vw,16px) 48px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -166,7 +166,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .nav-row{flex-direction:column;align-items:stretch;gap:0;max-width:100%;overflow:hidden}
   nav{flex-wrap:nowrap;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.1)}
   nav::-webkit-scrollbar{display:none}
-  nav button{flex:none;white-space:nowrap;padding:10px 12px;font-size:13px}
+  nav button,nav a.nav-link{flex:none;white-space:nowrap;padding:10px 12px;font-size:13px}
   .qsearch{min-width:0;max-width:none;width:100%;padding:8px 0 12px}
   .qres{left:0;right:0;width:100%}
   main{padding:18px 14px 36px;max-width:100%;overflow-x:clip}
@@ -209,7 +209,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     <nav role="tablist" aria-label="Primary navigation">
       <button role="tab" aria-selected="true" data-t="home">Home</button>
       <button role="tab" aria-selected="false" data-t="origin">History &amp; Symbols</button>
-      <button role="tab" aria-selected="false" data-t="people">Ethnicity &amp; Religion</button>
+      <a class="nav-link" href="Talvara-Economy-2026.html">Economy Profile</a>
       <button role="tab" aria-selected="false" data-t="gov">Ministries &amp; Geography</button>
       <button role="tab" aria-selected="false" data-t="imm">Immigration &amp; Citizenship</button>
       <button role="tab" aria-selected="false" data-t="edhealth">Education &amp; Healthcare</button>
@@ -227,7 +227,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <!-- TAB 1: HOME -->
   <section class="tab on" id="t-home">
     <div id="hero" style="position:relative;overflow:hidden;background-color:#0e223a;background-size:cover;background-position:center;color:#fff;padding:38px 36px 26px;margin-bottom:26px;transition:background-image .4s ease">
-      <div style="font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.25;max-width:680px;margin-bottom:24px;position:relative;z-index:2">
+      <div style="font-family:'Source Serif 4',Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.25;max-width:680px;margin-bottom:24px;position:relative;z-index:2">
         Advancing Talvara’s sovereignty to protect the <span style="color:#c5a467">interests</span> and <span style="color:#c5a467">security</span> of the Talvaran people.
       </div>
       <div class="hc-card">
@@ -452,7 +452,7 @@ footer a:hover{color:#fff;text-decoration:underline}
           <img src="president.jpg" alt="President Arvian Lestaro" style="width:92px;height:106px;object-fit:cover;object-position:top;border:2px solid #2b241c;flex:none">
           <div>
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700">President of the Republic</div>
-            <div style="font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;margin:3px 0">Arvian Lestaro</div>
+            <div style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;margin:3px 0">Arvian Lestaro</div>
             <div style="font-size:13px;color:var(--slate)">Talvara Nationalist Party</div>
           </div>
           <div class="wiki-pop">
@@ -464,7 +464,7 @@ footer a:hover{color:#fff;text-decoration:underline}
           <img src="vice-president.jpg" alt="Vice President Prof. Levi Malerca" style="width:92px;height:106px;object-fit:cover;object-position:top;border:2px solid #2b241c;flex:none">
           <div>
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700">Vice President</div>
-            <div style="font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;margin:3px 0">Prof. Levi Malerca</div>
+            <div style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;margin:3px 0">Prof. Levi Malerca</div>
             <div style="font-size:13px;color:var(--slate)">Executive Branch</div>
           </div>
           <div class="wiki-pop">
