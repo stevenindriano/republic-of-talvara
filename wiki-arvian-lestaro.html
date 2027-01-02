@@ -21,6 +21,15 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;bo
 .infobox table{width:100%;border-collapse:collapse;margin-top:6px}
 .infobox th,.infobox td{padding:4px 5px;vertical-align:top;text-align:left;border-top:1px solid #eaecf0}
 .infobox th{width:38%;color:#202122;font-weight:700}
+.voice-box{border-top:1px solid #a2a9b1;margin-top:8px;padding:10px 8px 6px;text-align:center}
+.voice-title{color:#3366cc;font-size:13px;font-weight:400;margin-bottom:6px;display:inline-block}
+.voice-bar{display:flex;align-items:center;gap:8px;background:#808080;height:34px;width:90%;margin:0 auto 7px;padding:0 8px 0 6px;box-sizing:border-box}
+.voice-btn{background:none;border:0;padding:2px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.voice-btn svg{fill:#fff;width:16px;height:16px;display:block}
+.voice-track{flex:1;height:5px;background:rgba(255,255,255,.28);cursor:pointer;position:relative;border-radius:1px;overflow:hidden}
+.voice-fill{height:100%;width:0%;background:#fff}
+.voice-time{background:#1c1c1c;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px;font-variant-numeric:tabular-nums;min-width:36px;text-align:center;flex:none}
+.voice-cap{font-size:12px;color:#202122;line-height:1.4;margin:0}
 h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:21px;border-bottom:1px solid #a2a9b1;padding-bottom:3px;margin:22px 0 10px}
 p{margin:0 0 12px}
 a{color:#3366cc;text-decoration:none}
@@ -64,6 +73,20 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
       <tr><th>Religion</th><td>Roman Catholic</td></tr>
       <tr><th>Signature</th><td><img src="lestaro-signature.png" alt="Signature of Arvian Lestaro" style="width:150px;height:auto;display:block;border:0;margin:2px 0;background:transparent"></td></tr>
     </table>
+    <div class="voice-box">
+      <a class="voice-title" href="lestaro-newyear-address.mp3" id="v-link">Lestaro’s voice</a>
+      <div class="voice-bar" role="group" aria-label="Audio recording: Lestaro New Year 2027 Address">
+        <button type="button" class="voice-btn" id="v-btn" aria-label="Play audio">
+          <svg id="v-ico" viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1.5 14,8 3,14.5"/></svg>
+        </button>
+        <div class="voice-track" id="v-track" title="Seek">
+          <div class="voice-fill" id="v-fill"></div>
+        </div>
+        <span class="voice-time" id="v-time">0:00</span>
+      </div>
+      <p class="voice-cap">Lestaro addressing the nation for the New Year of 2027<br>Recorded December 31, 2026</p>
+      <audio id="v-audio" preload="metadata" src="lestaro-newyear-address.mp3"></audio>
+    </div>
   </aside>
 
   <p><b>Arvian Lestaro</b> (born in Cortelandra) is a Talvaran politician, legal scholar, and statesman serving as the incumbent <b>President of the Republic of Talvara</b>. Leader of the <b>Talvara Nationalist Party</b> and the nephew of Talvara’s 20th president, <a href="wiki-alejandro-valdemar.html"><b>Alejandro Valdemar</b></a>, he won office on a platform of armed non-alignment, two-ocean maritime modernization, and domestic industrial growth.</p>
@@ -146,4 +169,32 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
   <div class="clear"></div>
   <footer>Fictional encyclopedia article for the Republic of Talvara (2027). · <a href="Talvara-Superapp-2026.html">Return to talvara.gov.tv</a></footer>
 </main>
+<script>
+(()=>{
+  const a=document.getElementById('v-audio'),btn=document.getElementById('v-btn'),
+        ico=document.getElementById('v-ico'),fill=document.getElementById('v-fill'),
+        track=document.getElementById('v-track'),time=document.getElementById('v-time'),
+        link=document.getElementById('v-link');
+  const fmt=s=>{if(!isFinite(s))return'0:00';const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0');};
+  const PLAY='<polygon points="3,1.5 14,8 3,14.5"/>';
+  const PAUSE='<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>';
+  const toggle=()=>{if(a.paused){a.play();}else{a.pause();}};
+  btn.addEventListener('click',toggle);
+  link.addEventListener('click',e=>{e.preventDefault();toggle();});
+  a.addEventListener('loadedmetadata',()=>{time.textContent=fmt(a.duration);});
+  a.addEventListener('play',()=>{ico.innerHTML=PAUSE;btn.setAttribute('aria-label','Pause audio');});
+  a.addEventListener('pause',()=>{ico.innerHTML=PLAY;btn.setAttribute('aria-label','Play audio');});
+  a.addEventListener('ended',()=>{ico.innerHTML=PLAY;fill.style.width='0%';time.textContent=fmt(a.duration);});
+  a.addEventListener('timeupdate',()=>{
+    if(!a.duration)return;
+    fill.style.width=(a.currentTime/a.duration*100)+'%';
+    time.textContent=fmt(a.currentTime);
+  });
+  track.addEventListener('click',e=>{
+    if(!a.duration)return;
+    const r=track.getBoundingClientRect();
+    a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration;
+  });
+})();
+</script>
 </body></html>
