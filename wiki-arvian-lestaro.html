@@ -32,10 +32,11 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;bo
 .voice-time{background:#1c1c1c;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px;font-variant-numeric:tabular-nums;min-width:36px;text-align:center;flex:none}
 .voice-cap{font-size:12px;color:#202122;line-height:1.4;margin:0}
 .series-box{margin-top:14px;border:1px solid #c5a467;outline:1px solid #d4af37;outline-offset:2px;background:#fff;font-size:12.5px;line-height:1.4}
-.sb-head{display:grid;grid-template-columns:86px 1fr;background:#0a2252;color:#fff;align-items:center}
-.sb-head img{width:86px;height:102px;object-fit:cover;object-position:top;display:block;padding:4px;background:#0a2252;border:1px solid #fff;box-shadow:inset 0 0 0 1px #fff;border-right:2px solid #fff}
-.sb-head div{padding:10px 10px;text-align:center;font-weight:700;font-size:13px;line-height:1.3}
-.sb-head span{display:block;font-size:14.5px;margin-top:2px}
+.sb-head{display:grid;grid-template-columns:86px 1fr;gap:3px;padding:3px;background:#fff;align-items:stretch}
+.sb-pic{background:#0a2252;padding:5px;display:flex;align-items:center;justify-content:center}
+.sb-pic img{width:100%;height:96px;object-fit:cover;object-position:top;display:block;border:1px solid #fff}
+.sb-ttl{background:#0a2252;color:#fff;padding:10px 10px;text-align:center;font-weight:700;font-size:13px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sb-ttl span{display:block;font-size:14.5px;margin-top:2px}
 .sb-row{border-top:1px solid #a2a9b1}
 .sb-trig{width:100%;background:#fff;border:0;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;font:700 12.5px/1.3 inherit;color:#202122;text-align:left}
 .sb-trig:hover{background:#f8f9fa}
@@ -109,8 +110,8 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
 
   <aside class="series-box" aria-label="Article series navigation">
     <div class="sb-head">
-      <img src="president.jpg" alt="Arvian Lestaro">
-      <div>This article is part of a series about<span>Arvian Lestaro</span></div>
+      <div class="sb-pic"><img src="president.jpg" alt="Arvian Lestaro"></div>
+      <div class="sb-ttl">This article is part of a series about<span>Arvian Lestaro</span></div>
     </div>
     <div class="sb-row">
       <button type="button" class="sb-trig"><span>Early life &amp; career</span><em>[show]</em></button>
