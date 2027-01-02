@@ -13,8 +13,9 @@ body{margin:0;background:#fff;color:#202122;font:14.5px/1.62 -apple-system,Blink
 .wrap{max-width:980px;margin:20px auto;padding:0 24px 48px}
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;border-bottom:1px solid #a2a9b1;padding-bottom:6px;margin:0 0 4px}
 .sub{font-size:12.5px;color:#54595d;margin-bottom:16px}
-.infobox{float:right;width:270px;margin:0 0 18px 24px;background:#f8f9fa;border:1px solid #a2a9b1;padding:6px;font-size:12.5px;line-height:1.45}
-@media(max-width:680px){.infobox{float:none;width:100%;margin:0 0 18px}}
+.side-col{float:right;width:270px;margin:0 0 18px 24px}
+.infobox{width:100%;background:#f8f9fa;border:1px solid #a2a9b1;padding:6px;font-size:12.5px;line-height:1.45}
+@media(max-width:680px){.side-col{float:none;width:100%;margin:0 0 18px}}
 .infobox .ih{background:#102033;color:#fff;font-weight:700;text-align:center;padding:6px;font-size:14px}
 .infobox .ir{background:#e6eaf0;font-weight:700;text-align:center;padding:4px;margin-top:4px;font-size:12px}
 .infobox img{width:100%;height:auto;display:block;margin:6px auto;border:1px solid #a2a9b1}
@@ -30,6 +31,20 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;bo
 .voice-fill{height:100%;width:0%;background:#fff}
 .voice-time{background:#1c1c1c;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px;font-variant-numeric:tabular-nums;min-width:36px;text-align:center;flex:none}
 .voice-cap{font-size:12px;color:#202122;line-height:1.4;margin:0}
+.series-box{margin-top:14px;border:1px solid #c5a467;outline:1px solid #d4af37;outline-offset:2px;background:#fff;font-size:12.5px;line-height:1.4}
+.sb-head{display:grid;grid-template-columns:80px 1fr;background:#0a2252;color:#fff;align-items:center}
+.sb-head img{width:80px;height:96px;object-fit:cover;object-position:top;display:block;border-right:1px solid #fff}
+.sb-head div{padding:10px 10px;text-align:center;font-weight:700;font-size:13px;line-height:1.3}
+.sb-head span{display:block;font-size:14.5px;margin-top:2px}
+.sb-row{border-top:1px solid #a2a9b1}
+.sb-trig{width:100%;background:#fff;border:0;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;font:700 12.5px/1.3 inherit;color:#202122;text-align:left}
+.sb-trig:hover{background:#f8f9fa}
+.sb-trig .lk{color:#3366cc}
+.sb-trig em{font-style:normal;font-weight:400;color:#3366cc;font-size:11.5px;flex:none}
+.sb-body{display:none;padding:2px 10px 8px 16px;background:#fafbfc;border-top:1px solid #eaecf0;font-size:12px}
+.sb-body.open{display:block}
+.sb-body a{display:block;padding:2px 0;color:#3366cc}
+.sb-foot{border-top:1px solid #a2a9b1;padding:5px 8px;text-align:center;font-size:11px;letter-spacing:.12em;color:#3366cc;background:#fff}
 h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:21px;border-bottom:1px solid #a2a9b1;padding-bottom:3px;margin:22px 0 10px}
 p{margin:0 0 12px}
 a{color:#3366cc;text-decoration:none}
@@ -51,6 +66,7 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
   <h1>Arvian Lestaro</h1>
   <div class="sub">From the Talvara National Encyclopedia · Official Biographical Entry</div>
 
+  <div class="side-col">
   <aside class="infobox">
     <div class="ih">Arvian Lestaro</div>
     <img src="president.jpg" alt="President Arvian Lestaro">
@@ -91,6 +107,88 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
     </div>
   </aside>
 
+  <aside class="series-box" aria-label="Article series navigation">
+    <div class="sb-head">
+      <img src="president.jpg" alt="Arvian Lestaro">
+      <div>This article is part of a series about<span>Arvian Lestaro</span></div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span>Early life &amp; career</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#early">Childhood &amp; Velvet Dawn (1974–1991)</a>
+        <a href="#early">University &amp; Georgetown LL.M.</a>
+        <a href="#legal">Port &amp; bilateral trade advisory</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span class="lk">Political views</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#foreign">Armed Non-Alignment doctrine</a>
+        <a href="#presidency">Mandatory Spanish policy</a>
+        <a href="#presidency">Fiscal discipline (BBB+)</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span>26th President of Talvara</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#election">2023 Lestaro–Malerca ticket</a>
+        <a href="#presidency">2027 Force Readiness Review</a>
+        <a href="Talvara-Superapp-2026.html#presidents-list">List of Presidents (1833–2027)</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span>Mayoralty of Cortelandra</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#mayor">Highways, railroads &amp; trams</a>
+        <a href="#mayor">Slum clearance &amp; housing</a>
+        <a href="#mayor">Free student internet</a>
+        <a href="#mayor">FC Cortelandra (2021 Liga Uno)</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span class="lk">Policies</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#presidency">Border security crackdown</a>
+        <a href="#presidency">National railway &amp; MRT/LRT</a>
+        <a href="#presidency">Spanish language nationalization</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span class="lk">Appointments &amp; Cabinet</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="wiki-levi-malerca.html">Prof. Levi Malerca (VP)</a>
+        <a href="Talvara-Superapp-2026.html#t-gov">Cabinet Ministries (21)</a>
+        <a href="#foreign">Dr. Carlos Mendoza (Foreign Affairs)</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span class="lk">Presidential campaign</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#career">TNP leadership (2021)</a>
+        <a href="#election">2023 general election table</a>
+        <a href="wiki-party-nationalist.html">Talvara Nationalist Party</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span>Controversies &amp; opposition</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="#image">MUI land &amp; policing protests</a>
+        <a href="#image">Late-1800s family legacy</a>
+        <a href="wiki-party-indigenous.html">Indigenous Unity Movement</a>
+      </div>
+    </div>
+    <div class="sb-row">
+      <button type="button" class="sb-trig"><span class="lk">Family</span><em>[show]</em></button>
+      <div class="sb-body">
+        <a href="wiki-monica-lestaro.html">Monica Chintya (spouse)</a>
+        <a href="wiki-alejandro-valdemar.html">Alejandro Valdemar (uncle)</a>
+        <a href="#personal">Mikel, Celina &amp; Vina Lestaro</a>
+      </div>
+    </div>
+    <div class="sb-foot">V · T · E</div>
+  </aside>
+  </div>
+
   <p><b>Arvian Lestaro</b> (born in Cortelandra) is a Talvaran politician, legal scholar, and statesman serving as the incumbent <b>President of the Republic of Talvara</b>. Leader of the <b>Talvara Nationalist Party</b> and the nephew of Talvara’s 20th president, <a href="wiki-alejandro-valdemar.html"><b>Alejandro Valdemar</b></a>, he won office on a platform of armed non-alignment, two-ocean maritime modernization, and domestic industrial growth.</p>
 
   <div class="toc">
@@ -109,15 +207,18 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
   </div>
 
   <h2 id="early">Early life and education</h2>
-  <p>Arvian Lestaro was born on May 20, 1974, in the highland capital of Cortelandra to <b>Marvin Lestaro</b>, a civil engineer involved in municipal road and rail surveying, and <b>Helen Lopez</b>, a secondary-school literature teacher. Raised in a middle-upper-class neighborhood near the historic university quarter, he grew up playing youth football and attending lectures on civic history encouraged by his uncle, future transitional president <a href="wiki-alejandro-valdemar.html"><b>Alejandro Valdemar</b></a>.</p>
-  <p>Following secondary school, Lestaro enrolled at the <b>National University of Talvara</b>, graduating with honors with a Bachelor of Laws (LL.B.) in constitutional and administrative law. He later received a postgraduate fellowship to attend <b>Georgetown University Law Center</b> in Washington, D.C., where he completed a Master of Laws (LL.M.) focusing on international trade, maritime sovereignty, and cross-border infrastructure arbitration. During his studies abroad, he met fellow Talvaran expatriates and legal scholars who later joined his policy circles in Cortelandra.</p>
+  <p>Arvian Lestaro was born on May 20, 1974, in the highland capital of Cortelandra during the middle years of Marshal Darío Veldano’s military junta. His father, <b>Marvin Lestaro</b>, was a civil engineer who surveyed Andean highway and rail corridors during the junta’s debt-financed construction drives, while his mother, <b>Helen Lopez</b>, taught secondary-school literature and quietly kept banned historical essays in the family study. Growing up under evening curfews and press censorship, young Arvian often listened in the family living room as his uncle, future transitional president <a href="wiki-alejandro-valdemar.html"><b>Alejandro Valdemar</b></a>, debated constitutional term limits and judicial independence with visiting scholars.</p>
+  <p>As a teenager, Lestaro played as a central midfielder in the youth academy of a Cortelandra football club before a recurring knee injury ended hopes of turning semi-professional—a detour that cemented both his lifelong devotion to <b>FC Cortelandra</b> and his pivot toward law. In 1991, at age 16, he stood in the crowds near Palacio Nacional during the <b>Velvet Dawn Revolution</b> when junior officers refused orders to fire on protesters, a moment he later described in his 2023 inauguration speech as the origin of his belief that sovereignty rests on both disciplined institutions and civilian restraint.</p>
+  <p>Following secondary school, Lestaro enrolled at the <b>National University of Talvara</b>, graduating with honors with a Bachelor of Laws (LL.B.) in constitutional and administrative law. He later received a postgraduate fellowship to attend <b>Georgetown University Law Center</b> in Washington, D.C., where he completed a Master of Laws (LL.M.) focusing on international trade, maritime sovereignty, and cross-border infrastructure arbitration. During his studies abroad, he built close friendships with Talvaran expatriates and economists who later staffed his policy teams in Cortelandra.</p>
 
   <h2 id="legal">Legal and advisory career</h2>
   <p>Prior to entering elected politics, Lestaro built a decade-long career in public law and statecraft as a <b>senior constitutional adviser on port infrastructure and bilateral trade treaties</b>. Working initially inside a specialized maritime law practice before being retained by the Ministry of Economics and the Ministry of Foreign Affairs, he drafted regulatory frameworks governing deep-water port concessions, customs modernization, and sovereign jurisdiction across Talvara’s Caribbean and Pacific gateways.</p>
   <p>His advisory portfolio included legal review of expansion agreements for <b>Puerto Dorado</b> and <b>Ciudad del Sol</b>, ensuring public ownership over strategic berths and LNG terminals while permitting regulated private investment. On the diplomatic front, he represented Talvara in technical working groups negotiating tariff-reduction schedules, maritime shipping protections, and dispute-resolution clauses in bilateral trade treaties with European and East Asian partners. Colleagues noted that this period sharpened his strict skepticism toward foreign legal overreach and shaped the economic nationalism he later championed in the Chamber of Deputies.</p>
 
   <h2 id="career">Political career</h2>
-  <p>Lestaro rose within the <b>Talvara Nationalist Party</b> during the late 2010s as a pragmatic advocate balancing national sovereignty with export-led economic growth. He gained nationwide prominence through frequent, outspoken television appearances in which he sharply criticized the previous government for economic stagnation and weak maritime defense. Serving two terms in the Chamber of Deputies representing Cortelandra, he chaired the Committee on National Defense and Two-Ocean Commerce.</p>
+  <p>For much of the 2000s, Lestaro avoided party politics and described himself as a constitutional technocrat. His entry into public life came unexpectedly in 2010, when a televised parliamentary hearing broadcast his line-by-line takedown of a proposed foreign port-concession lease that would have granted a 60-year arbitration waiver over deep-water berths in Puerto Dorado. Clips of his sharp, calm questioning circulated widely on evening news programs, prompting veteran opposition deputies to recruit him as a candidate for Cortelandra in the <b>2011 general election</b>.</p>
+  <p>Winning a seat in the Chamber of Deputies, Lestaro initially clashed with older party bosses during <b>Toribio Almonacid</b>’s 2015 consolidation of center-right and sovereigntist factions into the modern <a href="wiki-party-nationalist.html"><b>Talvara Nationalist Party (TNP)</b></a>. Critics inside the party called him overly academic; supporters praised his refusal to trade committee votes for patronage. Appointed Chair of the <b>Committee on National Defense and Two-Ocean Commerce</b>, he forged the bipartisan compromise framework that launched Talvara’s European naval and aviation modernization while resisting deeper debt reliance.</p>
+  <p>In 2019, Lestaro stepped into executive politics by entering the Cortelandra mayoral race as an underdog against a longtime municipal machine politician. Campaigning under the brisk slogan <i>“Trams, Budgets, and Order,”</i> he won decisively on the promise of visible urban renewal. His high-profile record at City Hall—combined with blunt televised debates criticizing stagnation in national defense—made him the uncontested choice to lead the TNP in 2021 and positioned him as the party’s presidential nominee in 2023.</p>
   <p>Immediately before winning the presidency, Lestaro served as <b>Mayor of Cortelandra</b> from 2019 to 2023. During his four-year term in City Hall, he modernized the capital’s municipal transit lines, cracked down on procurement waste to deliver consecutive balanced city budgets, expanded street lighting and police patrols in commercial districts, and spearheaded the early rail-terminal upgrades linking Cortelandra to Puerto Dorado and Ciudad del Sol. His visible executive record as mayor turned him into the TNP’s natural standard-bearer in the 2023 general election.</p>
   <table class="wt">
     <tr><th>Years</th><th>Office</th><th>Notes</th></tr>
@@ -196,6 +297,12 @@ footer{border-top:1px solid #a2a9b1;margin-top:32px;padding-top:12px;font-size:1
     if(!a.duration)return;
     const r=track.getBoundingClientRect();
     a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration;
+  });
+  document.querySelectorAll('.sb-trig').forEach(tr=>{
+    tr.addEventListener('click',()=>{
+      const body=tr.nextElementSibling, open=body.classList.toggle('open');
+      tr.querySelector('em').textContent=open?'[hide]':'[show]';
+    });
   });
 })();
 </script>
